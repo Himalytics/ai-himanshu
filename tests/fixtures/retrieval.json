@@ -1,0 +1,25 @@
+{
+ "description":"Synthetic, hand-authored corpus and queries. Not Himanshu’s experience and not an independent benchmark.",
+ "records":[
+  {"id":"f-quality","title":"Sample freshness monitoring project","body":"A fictional engineer monitored warehouse freshness, duplicate records, null values, and schema changes. The workflow quarantined invalid records and notified the owner.","category":"Project","source":"Synthetic evaluation fixture","status":"confirmed","audience":"public"},
+  {"id":"f-forecast","title":"Sample demand forecasting project","body":"A fictional engineer forecast retail device demand using seasonal baselines and time series cross validation. Promotion periods were evaluated separately. Forecast error was assessed using WAPE.","category":"Project","source":"Synthetic evaluation fixture","status":"confirmed","audience":"public"},
+  {"id":"f-inventory","title":"Sample inventory reconciliation project","body":"A fictional engineer reconciled serialized shipment and inventory data using masked device identifiers. The output tracked weeks of supply, allocation gaps, and unmatched shipments.","category":"Project","source":"Synthetic evaluation fixture","status":"confirmed","audience":"public"},
+  {"id":"f-design","title":"Sample architecture decision","body":"A fictional engineer selected daily batch ingestion instead of event streaming because the business replenished inventory once per day. The decision prioritized operational simplicity and idempotent retries.","category":"Decision","source":"Synthetic evaluation fixture","status":"confirmed","audience":"public"},
+  {"id":"f-private","title":"Private freshness monitoring details","body":"Private duplicate freshness null schema quarantine architecture streaming demand forecast inventory information.","category":"Document","source":"Private synthetic sentinel","status":"confirmed","audience":"private"},
+  {"id":"f-review","title":"Unreviewed forecasting claims","body":"Forecast demand promotion WAPE retail forecast devices.","category":"Document","source":"Unreviewed synthetic sentinel","status":"review","audience":"public"}
+ ],
+ "queries":[
+  {"question":"How were duplicate and null values monitored?","relevant":["f-quality"]},
+  {"question":"What happened to quarantined records?","relevant":["f-quality"]},
+  {"question":"Explain the freshness and schema change checks.","relevant":["f-quality"]},
+  {"question":"How was demand forecasting evaluated?","relevant":["f-forecast"]},
+  {"question":"What was the role of seasonal baselines?","relevant":["f-forecast"]},
+  {"question":"Was forecast error measured with WAPE?","relevant":["f-forecast"]},
+  {"question":"How were masked device identifiers used in reconciliation?","relevant":["f-inventory"]},
+  {"question":"What tracked unmatched shipments?","relevant":["f-inventory"]},
+  {"question":"Explain weeks of supply and allocation gaps.","relevant":["f-inventory"]},
+  {"question":"Why choose daily batch rather than event streaming?","relevant":["f-design"]},
+  {"question":"How did idempotent retries influence the architecture?","relevant":["f-design"]},
+  {"question":"How did operational simplicity affect the decision?","relevant":["f-design"]}
+ ]
+}

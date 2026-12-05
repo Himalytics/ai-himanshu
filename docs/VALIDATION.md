@@ -1,0 +1,29 @@
+# Validation
+
+Prepared December 5, 2026 for the clean source distribution.
+
+| Check | Observed result |
+| --- | --- |
+| Python tests | 49 passed |
+| Restricted Markdown renderer | 3 passed |
+| Public Worker and composer state | 11 passed |
+| Total automated tests | 63 passed |
+| Cloudflare build and Wrangler dry run | Passed with AI and static asset bindings; no publication |
+| Offline retrieval fixture | 12 synthetic queries exercised; this is not a real-world benchmark |
+| Clean local source smoke check | 32 public seed records, project-scoped UXLens evidence, reviewed credential response, resume delivery, public owner denial |
+
+The new PDF tests verify that oversized extracted text is rejected before a record is saved and that allowed text is retained in full. Owner-route tests check authentication, public denial, and the asset allowlist.
+
+The model integrations in automated tests are mocked. These tests validate application behavior, not a model's factual accuracy, latency, personality fidelity, or hiring outcomes. The source distribution was not used to retrain a model.
+
+The owner separately reported successful live Cloudflare Q&A and tested the public website with the local server and Ollama off. That is evidence of a working hosted demo. It is not an independent uptime measurement or a load test.
+
+Earlier development included desktop/mobile UI checks and a rendered two-page PDF review. The current source uses that frontend and PDF. GitHub Actions has been prepared but cannot be described as passing until the repository is created and its workflow actually runs.
+
+## Publication scope
+
+The source tree was assembled through an explicit file list. It includes application code, public summaries, a public resume, a previously prepared public-interface image, and synthetic test/setup records. Working databases, .env files, private exports, backup folders, original imported profile PDFs, and employer datasets are excluded.
+
+The allowlisted Cloudflare build was checked independently of the local companion. A public build does not contain owner_ui, himanshu, or a local database.
+
+See [Evaluation](EVALUATION.md) for the next answer-quality measurement. No independent answer-quality score is claimed for AI Himanshu.

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "identity",
+    "title": "Professional identity",
+    "body": "Himanshu is an AI Data Engineer at Boost Mobile. This portfolio is an AI assistant configured with reviewed professional source material, not Himanshu himself.",
+    "category": "Identity",
+    "source": "User-provided professional profile",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05"
+  },
+  {
+    "id": "feedback",
+    "title": "Example communication preference",
+    "body": "Example preference: use concise answers and explain uncertainty. Replace this synthetic example with your own preferences.",
+    "category": "Preference",
+    "source": "Synthetic setup example, not a personal memory",
+    "status": "confirmed",
+    "audience": "private",
+    "updated": "2026-12-05"
+  }
+]

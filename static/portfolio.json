@@ -1,0 +1,644 @@
+{
+  "updated": "2026-12-05",
+  "name": "Himanshu Jadaun",
+  "role": "AI Data Engineer II",
+  "company": "Boost Mobile",
+  "location": "Denver metropolitan area, Colorado",
+  "github": "https://github.com/Himalytics",
+  "linkedin": "https://www.linkedin.com/in/himanshu-j-38311512b/",
+  "summary": "AI Data Engineer II with 4+ years across data engineering and analytics at Boost Mobile and Sling TV. Built governed Snowflake views, developed dbt models, and maintained scheduled Python and SQL workflows. Investigated reporting discrepancies with Finance and Product and traced failed loads back to their source.",
+  "projects": [
+    {
+      "id": "ai-himanshu",
+      "title": "AI Himanshu",
+      "area": "Applied AI",
+      "status": "Hosted demo",
+      "summary": "A hosted, source-grounded AI portfolio for exploring my experience, projects, and engineering decisions.",
+      "approach": "The private local application uses Python, FastAPI, SQLite/FTS5 retrieval, and Qwen3 through Ollama. The public version uses a Cloudflare Worker with lexical retrieval over curated public summaries and Workers AI inference. Answers expose their supporting sources; reviewed credential-status questions use a fixed evidence summary without a model call.",
+      "result": "The public demo is deployed and live Q&A was tested with the local server and Ollama switched off. The resume and project pages are served as static assets. If hosted inference is unavailable, chat can show matching public source excerpts. Citation identifier checks do not establish factual correctness.",
+      "stack": [
+        "Python",
+        "FastAPI",
+        "SQLite / FTS5",
+        "Ollama",
+        "Qwen3",
+        "Cloudflare Workers",
+        "Workers AI"
+      ],
+      "sections": [
+        46,
+        47
+      ],
+      "kind": "Personal",
+      "featured": true,
+      "deployment_url": "https://ai-himanshu.himalytics.workers.dev",
+      "deployment_verified": "2026-12-05"
+    },
+    {
+      "id": "uxlens",
+      "title": "UXLens",
+      "area": "Applied AI",
+      "status": "Academic prototype",
+      "summary": "An HCI assistant that turns a described interface problem into evidence-backed design recommendations.",
+      "approach": "Semantic retrieval with all-MiniLM-L6-v2 finds HCI guidance. Local FLAN-T5 Small generates a short diagnosis; deterministic Python logic assembles the remaining sections. A Gradio interface exposes the retrieval trace.",
+      "result": "The report records 80% Top-1 and 90% Top-3 expected-principle match on ten scenarios, plus five passing unit tests. One accessibility scenario missed. This small retrieval evaluation does not measure general AI accuracy, production readiness, or a human usability study.",
+      "stack": [
+        "Python",
+        "Gradio",
+        "Sentence Transformers",
+        "FLAN-T5"
+      ],
+      "sections": [
+        51,
+        52,
+        53,
+        54
+      ],
+      "kind": "Academic",
+      "featured": true,
+      "repository_url": "https://github.com/Himalytics/UXLens"
+    },
+    {
+      "id": "order-fallout",
+      "title": "Order-fallout anomaly detection",
+      "area": "Data Science",
+      "status": "In progress",
+      "summary": "Detect unusual order-processing failures and give operations a starting point for investigation.",
+      "approach": "Transforms nested order data into typed daily features. Combines Isolation Forest, robust z-scores, and zero-run checks with MLflow registration and environment-specific Databricks delivery patterns.",
+      "result": "The December 2026 source snapshot records staging deployment as pending. No production model performance or realized business impact is claimed.",
+      "stack": [
+        "Python",
+        "Databricks",
+        "scikit-learn",
+        "MLflow"
+      ],
+      "sections": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "kind": "Professional",
+      "featured": true
+    },
+    {
+      "id": "pricing-monitor",
+      "title": "Pricing monitor & alert pipeline",
+      "area": "Data Engineering",
+      "status": "Phase 1 complete",
+      "summary": "Compare external device prices and availability against an internal reference, then deliver actionable changes.",
+      "approach": "Configuration-driven extraction and reference matching feed dated outputs, history, and logs. Delivery uses completion markers, environment configuration, and a server handoff package.",
+      "result": "Phase 1 is documented complete in November 2026. Sale-price and alert enhancements remain in progress in the December snapshot; an initial alert run is recorded.",
+      "stack": [
+        "Python",
+        "Snowflake",
+        "Google Drive",
+        "SQL"
+      ],
+      "sections": [
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "kind": "Professional",
+      "featured": true
+    },
+    {
+      "id": "genie",
+      "title": "Databricks Genie parity proof of concept",
+      "area": "Applied AI",
+      "status": "POC complete",
+      "summary": "Translate a governed Snowflake semantic view into a conversational analytics experience.",
+      "approach": "Builds Genie instructions and SQL from reference definitions, then compares benchmark outputs with Snowflake results.",
+      "result": "The supplied report records row-for-row parity on the benchmark queries. This is bounded source-parity validation, not universal natural-language query accuracy.",
+      "stack": [
+        "Databricks Genie",
+        "Snowflake",
+        "SQL"
+      ],
+      "sections": [
+        23,
+        25,
+        26
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "semantic-analytics",
+      "title": "Governed conversational analytics",
+      "area": "Data Engineering",
+      "status": "Documented contribution",
+      "summary": "Make business definitions and trusted data relationships usable in conversational analysis.",
+      "approach": "Models views, joins, metrics, filters, and validation queries so business-facing answers have a consistent semantic foundation.",
+      "result": "Work is documented through semantic modeling and governed data products. No general accuracy rate is established.",
+      "stack": [
+        "Snowflake Cortex",
+        "SQL",
+        "Semantic modeling"
+      ],
+      "sections": [
+        22,
+        26
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "lakehouse",
+      "title": "Lakehouse migration & UAT",
+      "area": "Data Engineering",
+      "status": "Contribution complete",
+      "summary": "Carry business definitions and downstream needs through a Snowflake-to-Databricks transition.",
+      "approach": "Documents source objects, dependencies, access requirements, and business logic. Contributes business-unit UAT, catalog-placement remediation, and table sign-off.",
+      "result": "My documented contribution is complete and I have moved off active migration engineering. This does not establish completion of the organization-wide migration.",
+      "stack": [
+        "Snowflake",
+        "Databricks",
+        "Unity Catalog",
+        "SQL"
+      ],
+      "sections": [
+        24,
+        25
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "governance",
+      "title": "Data stewardship & quality controls",
+      "area": "Data Engineering",
+      "status": "Ongoing responsibilities",
+      "summary": "Improve trust in device-product data through ownership, definitions, lineage, and practical quality checks.",
+      "approach": "Creates inventories, glossaries, dictionaries, and dependency documentation. Investigates freshness, nulls, duplicates, source discrepancies, and privacy-sensitive fields.",
+      "result": "The reviewed profile records Data Steward responsibilities for Retail Wireless Device Products. Public descriptions exclude customer data and internal performance figures.",
+      "stack": [
+        "Snowflake",
+        "Databricks",
+        "Data quality",
+        "Governance"
+      ],
+      "sections": [
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "command-center",
+      "title": "Device Services Command Center",
+      "area": "Analytics",
+      "status": "Application complete",
+      "summary": "Bring device protection, trade-in, and financing information into one business-facing application.",
+      "approach": "A Quick Suite experience combines overview, analysis, AI insights, alerts, detail, and export surfaces. Its workflow connects Tableau inputs, dated outputs, history, and failed-refresh flags.",
+      "result": "The work profile describes the application as complete. This public case summary does not expose internal dashboards or commercial results.",
+      "stack": [
+        "Quick Suite",
+        "Tableau",
+        "Workflow automation"
+      ],
+      "sections": [
+        33
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "workflow",
+      "title": "Intake-to-delivery workflow orchestration",
+      "area": "Applied AI",
+      "status": "In progress",
+      "summary": "Connect team requests, sprint work, status history, and reviewable AI updates.",
+      "approach": "Models intake, projects, subtasks, aging, and notifications in Airtable. Related agents log updates, draft digests, and route requests through tool integrations.",
+      "result": "The end-to-end pipeline remains in progress. Drafting or routing does not imply that every message is sent autonomously.",
+      "stack": [
+        "Airtable",
+        "MCP",
+        "Agent workflows"
+      ],
+      "sections": [
+        35
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "readouts",
+      "title": "AI-enabled KPI readouts & scorecards",
+      "area": "Analytics",
+      "status": "Recurring delivery",
+      "summary": "Turn operational data into regular, understandable updates for business and leadership teams.",
+      "approach": "Combines recurring KPI briefings, launch-order analysis, store scorecards, and device-sales or forecast exchanges with preparation, interpretation, and scheduling.",
+      "result": "The reviewed profile documents recurring delivery work. Private distribution lists, store-level results, and employer forecasts are excluded.",
+      "stack": [
+        "SQL",
+        "Python",
+        "Tableau",
+        "Reporting"
+      ],
+      "sections": [
+        34
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "forecasting",
+      "title": "Seasonal forecasting & scenario planning",
+      "area": "Data Science",
+      "status": "Documented analysis",
+      "summary": "Connect calendar patterns and statistical forecasts to practical wireless planning questions.",
+      "approach": "Compares ARIMA/SARIMAX, exponential smoothing, seasonal decomposition with ARIMA, and Prophet. Uses actual-versus-forecast checks, scenarios, and day-of-week allocations.",
+      "result": "The professional evidence supports the modeling and interpretation process. Employer planning projections and unpublished numerical outcomes are not included.",
+      "stack": [
+        "Python",
+        "statsmodels",
+        "Prophet",
+        "Time series"
+      ],
+      "sections": [
+        37
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "promotions",
+      "title": "Promotion effectiveness analysis",
+      "area": "Data Science",
+      "status": "In progress",
+      "summary": "Examine how sales change during a promotion and how much of the change persists afterward.",
+      "approach": "Designs pre-promotion, launch, and later comparison windows with seasonal and calendar adjustments.",
+      "result": "The model remains in progress in the work profile. Observational changes are not presented as proven causal effects.",
+      "stack": [
+        "Python",
+        "SQL",
+        "Baseline design",
+        "Analytics"
+      ],
+      "sections": [
+        38
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "inventory",
+      "title": "Serialized inventory & shipment reconciliation",
+      "area": "Data Engineering",
+      "status": "Documented contribution",
+      "summary": "Resolve differences between inventory, shipment, and device data before they affect business decisions.",
+      "approach": "Aligns point-in-time definitions, earlier versus same-day shipment rules, product mappings, historical snapshots, and identifier masking.",
+      "result": "The evidence documents reconciliation and data-definition work. Customer identifiers and internal inventory counts are not shared.",
+      "stack": [
+        "SQL",
+        "Snowflake",
+        "Data validation",
+        "Privacy"
+      ],
+      "sections": [
+        39,
+        41
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "retail-views",
+      "title": "Integrated retail intelligence",
+      "area": "Analytics",
+      "status": "Ongoing reporting",
+      "summary": "Connect sales, activations, forecasts, allocations, inventory, and weeks of supply across retail channels.",
+      "approach": "Builds consistent analytical views across indirect retail, national retail, web, watches, and tablets. Investigations cover device launches, cancellations, returns, and zero-stock stores.",
+      "result": "Documented dashboards and analytical contributions support operational decisions; no unsupported business-impact percentage is claimed.",
+      "stack": [
+        "Tableau",
+        "SQL",
+        "Snowflake",
+        "Retail analytics"
+      ],
+      "sections": [
+        32,
+        40
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "wireless-lab",
+      "title": "Retail Wireless Data Science Lab",
+      "area": "Data Science",
+      "status": "Independent portfolio studies",
+      "summary": "Explore churn risk and complaint forecasting with public wireless-related datasets.",
+      "approach": "Uses public UCI and FCC data with reproducible Python notebooks, baseline comparisons, held-out or temporal evaluation, and documented limitations.",
+      "result": "These are independent portfolio studies, not models deployed on Boost Mobile customer data. Code and project reports are available in the public wireless-data-science repository.",
+      "stack": [
+        "Python",
+        "Notebooks",
+        "Public data",
+        "Model evaluation"
+      ],
+      "sections": [
+        42,
+        43
+      ],
+      "kind": "Personal",
+      "featured": false,
+      "repository_url": "https://github.com/Himalytics/wireless-data-science"
+    },
+    {
+      "id": "entity-graph",
+      "title": "Wireless Entity Graph",
+      "area": "Data Engineering",
+      "status": "Local prototype",
+      "summary": "Represent wireless concepts as a traceable, queryable semantic graph.",
+      "approach": "Models seven entity classes in versioned RDF/OWL with provenance. Validates synthetic data with SHACL and explores SPARQL queries.",
+      "result": "The supported scope is a local prototype. Cloud integration code was not deployed.",
+      "stack": [
+        "RDF / OWL",
+        "SHACL",
+        "SPARQL",
+        "Knowledge graphs"
+      ],
+      "sections": [
+        44
+      ],
+      "kind": "Personal",
+      "featured": false
+    },
+    {
+      "id": "carrierlens",
+      "title": "CarrierLens",
+      "area": "Data Engineering",
+      "status": "Historical project",
+      "summary": "Capture and compare carrier offers across changing device and plan pages.",
+      "approach": "Uses Python, Playwright, HTML or API capture, BeautifulSoup, canonical device identity, change detection, history, and reporting.",
+      "result": "Sources describe both personal development and an employer-associated implementation. Current competitive-pricing ownership is no longer active; employer-associated source code is not offered here.",
+      "stack": [
+        "Python",
+        "Playwright",
+        "BeautifulSoup",
+        "Web data"
+      ],
+      "sections": [
+        45
+      ],
+      "kind": "Professional",
+      "featured": false
+    },
+    {
+      "id": "azure-sentiment",
+      "title": "Azure sentiment-analysis chatbot",
+      "area": "Applied AI",
+      "status": "Local application",
+      "summary": "Connect a conversational interface to a managed sentiment-analysis service.",
+      "approach": "A Python application integrates Azure AI Language with templates, dependency setup, and environment-based configuration.",
+      "result": "The record supports a local application example. A public repository or hosted endpoint is not confirmed.",
+      "stack": [
+        "Python",
+        "Azure AI Language",
+        "NLP"
+      ],
+      "sections": [
+        48
+      ],
+      "kind": "Personal",
+      "featured": false
+    },
+    {
+      "id": "reviews",
+      "title": "Product review satisfaction analysis",
+      "area": "Data Science",
+      "status": "Phase 1 exploratory analysis",
+      "summary": "Find the product-specific issues hidden behind an aggregate satisfaction rating.",
+      "approach": "Explores 34,660 Datafiniti consumer-review records and 21 attributes. Checks missingness, product keys, unknown outcomes, source concentration, and keyword-based issue signals.",
+      "result": "Exploratory analysis is documented. Sentiment modeling and topic analysis are proposed next steps. The sample is not established as representative of all Amazon customers.",
+      "stack": [
+        "Python",
+        "Pandas",
+        "EDA",
+        "Text analysis"
+      ],
+      "sections": [
+        64,
+        65
+      ],
+      "kind": "Academic",
+      "featured": false
+    },
+    {
+      "id": "dev-environment",
+      "title": "AI application delivery foundations",
+      "area": "Applied AI",
+      "status": "Academic exercise",
+      "summary": "Practice the path from a local Python interface to a reproducible project handoff.",
+      "approach": "A small Gradio exercise covers dependencies, repository workflow, deployment steps, screenshots, and documentation associated with GitHub and Hugging Face Spaces.",
+      "result": "This is a foundational development and delivery exercise. A currently live public endpoint is not confirmed.",
+      "stack": [
+        "Python",
+        "Gradio",
+        "GitHub",
+        "Hugging Face"
+      ],
+      "sections": [
+        49
+      ],
+      "kind": "Academic",
+      "featured": false
+    },
+    {
+      "id": "risk-analytics",
+      "title": "Statistics & risk analytics exercises",
+      "area": "Data Science",
+      "status": "Graduate coursework",
+      "summary": "Apply statistical learning and uncertainty methods to structured analytical problems.",
+      "approach": "Coursework spans data preparation, regression, classification, clustering, and risk analysis, with attention to assumptions and responsible interpretation.",
+      "result": "These are educational applications and exercises, not production risk systems or independently validated commercial models.",
+      "stack": [
+        "Statistics",
+        "Python",
+        "Excel",
+        "Risk analytics"
+      ],
+      "sections": [
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "kind": "Academic",
+      "featured": false
+    },
+    {
+      "id": "deep-learning",
+      "title": "Deep learning & generative modeling studies",
+      "area": "Applied AI",
+      "status": "Graduate studies",
+      "summary": "Study the mechanics of image models, latent representations, and generative learning.",
+      "approach": "TensorFlow and Keras study exercises cover MNIST, GANs, VAEs, encoding, decoding, and reconstruction.",
+      "result": "The history records study designs and proposed implementations. Completed training runs or new performance results are not independently established.",
+      "stack": [
+        "TensorFlow",
+        "Keras",
+        "GANs",
+        "VAEs"
+      ],
+      "sections": [
+        66
+      ],
+      "kind": "Academic",
+      "featured": false
+    },
+    {
+      "id": "open-apps",
+      "title": "Business application explorations",
+      "area": "Analytics",
+      "status": "In progress / backlog",
+      "summary": "Explore business interfaces for pricing, rate plans, frontline feedback, and seasonal analysis.",
+      "approach": "The December work snapshot records pricing and rate-plan application work, offer-testing feedback, AI briefing enhancements, and holiday analysis.",
+      "result": "These items remain open work or backlog in the reviewed snapshot, rather than completed products.",
+      "stack": [
+        "Application design",
+        "Analytics",
+        "Business AI"
+      ],
+      "sections": [
+        36
+      ],
+      "kind": "Professional",
+      "featured": false
+    }
+  ],
+  "skills": [
+    {
+      "label": "Engineering",
+      "items": [
+        "SQL",
+        "Python",
+        "dbt",
+        "Apache Airflow",
+        "PySpark",
+        "pandas",
+        "Dimensional modeling",
+        "Batch ETL/ELT"
+      ]
+    },
+    {
+      "label": "Cloud and warehouses",
+      "items": [
+        "AWS Redshift",
+        "Athena",
+        "S3",
+        "EC2",
+        "IAM",
+        "Snowflake",
+        "Databricks",
+        "Unity Catalog",
+        "BigQuery"
+      ]
+    },
+    {
+      "label": "Quality and BI",
+      "items": [
+        "Snowflake Data Metric Functions",
+        "Source reconciliation",
+        "Lineage",
+        "Identifier masking",
+        "Git",
+        "Code review",
+        "Tableau",
+        "Forecasting",
+        "Cohort analysis"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "Boost Mobile / EchoStar",
+      "role": "AI Data Engineer II",
+      "dates": "Jan 2026 – Present",
+      "bullets": [
+        "Developed shared dbt models in Snowflake for sales, activations, and upgrades. Worked with Product and Finance to define qualifying transactions and reconciled KPI totals against order and subscriber records.",
+        "Built inventory and shipment views with masked device identifiers. Traced an on-hand discrepancy to devices shipped the day they arrived, corrected the timing rule in SQL, and checked the results against shipment records.",
+        "Documented field definitions, source tables, and job dependencies across three wireless business domains for a Databricks migration. Mapped downstream reports to the models and sources they relied on.",
+        "Maintained Python and Airflow transformations and reviewed SQL changes in Git. Restored Dataiku workflows after a token authentication failure and checked the refreshed outputs.",
+        "Used generative AI to draft SQL and source mappings. Checked join keys, row counts, and metric totals against underlying records before incorporating changes into shared models."
+      ]
+    },
+    {
+      "company": "Boost Mobile / EchoStar",
+      "role": "Business Systems Analyst / Data Analyst II",
+      "dates": "May 2025 – Dec 2025",
+      "bullets": [
+        "Implemented daily quality checks across 11M+ device-upgrade records in Snowflake. Flagged stale loads, duplicate keys, and record counts more than 30% above or below the trailing seven-day median.",
+        "Combined dealer, national retail, web, and connected-device sales in one daily and weekly reporting workflow. Standardized device mappings and replaced repeated spreadsheet reconciliation with reusable SQL.",
+        "Compared sales before, during, and after promotions, accounting for weekday, holiday, and seasonal patterns. Explained to Product and Planning how much of the lift persisted after an offer ended.",
+        "Built a Tableau dashboard for six device models that connected forecasts, actual sales, store inventory, and distributor stock to support replenishment and allocation decisions."
+      ]
+    },
+    {
+      "company": "DISH Network / Sling TV",
+      "role": "Data Analyst II",
+      "dates": "Aug 2022 – Mar 2025",
+      "bullets": [
+        "Investigated missing Roku viewing events during a product experiment. Traced the gap to upstream tracking and explained to Product which comparisons remained valid given the missing observations.",
+        "Built acquisition, engagement, and retention datasets from terabyte-scale subscriber, device, and viewing-event data using SQL and Python across BigQuery, Redshift, and Athena. Prepared experiment cohorts and validated how users were assigned to groups.",
+        "Replaced recurring manual extracts with dbt transformations and Airflow schedules. Published self-service Tableau datasets so Product and Marketing could compare conversion and churn across subscriber cohorts."
+      ]
+    },
+    {
+      "company": "Charter Communications",
+      "role": "Quality Assurance Analyst II",
+      "dates": "Feb 2022 – Jul 2022",
+      "bullets": [
+        "Developed and executed 100+ test cases and procedures. Used application logs and in-lab Wi-Fi tests to isolate defects and worked with engineers to verify fixes."
+      ]
+    },
+    {
+      "company": "Nexplore USA",
+      "role": "Quality Assurance Intern",
+      "dates": "Mar 2021 – Dec 2021",
+      "bullets": [
+        "Developed 50+ test plans and cases for agile releases, executed 100+ test cycles, and queried source records in SQL Server Management Studio to validate reports."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Executive M.S. in Artificial Intelligence",
+      "school": "University of the Cumberlands",
+      "status": "Expected December 2026",
+      "detail": "Graduate study in AI, machine learning, NLP, generative AI, HCI, and risk analytics."
+    },
+    {
+      "degree": "B.S. in Computer Information Technology",
+      "school": "Minnesota State University",
+      "status": "Completed May 2022",
+      "detail": "Minor in Technical Communication · GPA 3.60."
+    },
+    {
+      "degree": "Planned study: Executive Ph.D. in Artificial Intelligence",
+      "school": "University of the Cumberlands",
+      "status": "Planned start: January 2027",
+      "detail": "Planned further study in artificial intelligence."
+    }
+  ],
+  "credentials": "Databricks Generative AI Engineer Associate is a documented preparation goal. No exam pass or credential award is confirmed by the reviewed records; this does not establish that no credentials have been earned.",
+  "provenance": "Professional descriptions are based on the user-supplied Data and AI Profile dated December 5, 2026. Project status reflects that snapshot. Employer work is summarized without customer data, private code, or unpublished business figures.",
+  "learning": "Preparing for the Databricks Generative AI Engineer Associate certification, with study focused on retrieval, application design, evaluation, and governance.",
+  "resume_source": {
+    "name": "Himanshu_Jadaun_Cox_Sr_Data_Engineer_Resume.pdf",
+    "source_date": "2026-12-04",
+    "adaptation": "Retained the two-page resume layout and substantive bullets; added GitHub and changed the CarrierLens label to Pricing data project to avoid an unsupported independent-ownership implication."
+  },
+  "portfolio_url": "https://ai-himanshu.himalytics.workers.dev"
+}

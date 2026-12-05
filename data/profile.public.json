@@ -1,0 +1,444 @@
+[
+  {
+    "id": "identity",
+    "title": "Professional identity",
+    "body": "Himanshu Jadaun is an AI Data Engineer II at Boost Mobile, based in Denver metropolitan area, Colorado. AI Data Engineer II with 4+ years across data engineering and analytics at Boost Mobile and Sling TV. Built governed Snowflake views, developed dbt models, and maintained scheduled Python and SQL workflows. Investigated reporting discrepancies with Finance and Product and traced failed loads back to their source.",
+    "category": "Identity",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "",
+    "aliases": []
+  },
+  {
+    "id": "career-public",
+    "title": "Career history",
+    "body": "AI Data Engineer II, Boost Mobile / EchoStar, Jan 2026 – Present. Developed shared dbt models in Snowflake for sales, activations, and upgrades. Worked with Product and Finance to define qualifying transactions and reconciled KPI totals against order and subscriber records. Built inventory and shipment views with masked device identifiers. Traced an on-hand discrepancy to devices shipped the day they arrived, corrected the timing rule in SQL, and checked the results against shipment records. Documented field definitions, source tables, and job dependencies across three wireless business domains for a Databricks migration. Mapped downstream reports to the models and sources they relied on. Maintained Python and Airflow transformations and reviewed SQL changes in Git. Restored Dataiku workflows after a token authentication failure and checked the refreshed outputs. Used generative AI to draft SQL and source mappings. Checked join keys, row counts, and metric totals against underlying records before incorporating changes into shared models.\nBusiness Systems Analyst / Data Analyst II, Boost Mobile / EchoStar, May 2025 – Dec 2025. Implemented daily quality checks across 11M+ device-upgrade records in Snowflake. Flagged stale loads, duplicate keys, and record counts more than 30% above or below the trailing seven-day median. Combined dealer, national retail, web, and connected-device sales in one daily and weekly reporting workflow. Standardized device mappings and replaced repeated spreadsheet reconciliation with reusable SQL. Compared sales before, during, and after promotions, accounting for weekday, holiday, and seasonal patterns. Explained to Product and Planning how much of the lift persisted after an offer ended. Built a Tableau dashboard for six device models that connected forecasts, actual sales, store inventory, and distributor stock to support replenishment and allocation decisions.\nData Analyst II, DISH Network / Sling TV, Aug 2022 – Mar 2025. Investigated missing Roku viewing events during a product experiment. Traced the gap to upstream tracking and explained to Product which comparisons remained valid given the missing observations. Built acquisition, engagement, and retention datasets from terabyte-scale subscriber, device, and viewing-event data using SQL and Python across BigQuery, Redshift, and Athena. Prepared experiment cohorts and validated how users were assigned to groups. Replaced recurring manual extracts with dbt transformations and Airflow schedules. Published self-service Tableau datasets so Product and Marketing could compare conversion and churn across subscriber cohorts.\nQuality Assurance Analyst II, Charter Communications, Feb 2022 – Jul 2022. Developed and executed 100+ test cases and procedures. Used application logs and in-lab Wi-Fi tests to isolate defects and worked with engineers to verify fixes.\nQuality Assurance Intern, Nexplore USA, Mar 2021 – Dec 2021. Developed 50+ test plans and cases for agile releases, executed 100+ test cycles, and queried source records in SQL Server Management Studio to validate reports.",
+    "category": "Document",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "",
+    "aliases": []
+  },
+  {
+    "id": "education-public",
+    "title": "Education and planned study",
+    "body": "Executive M.S. in Artificial Intelligence, University of the Cumberlands. Expected December 2026. Graduate study in AI, machine learning, NLP, generative AI, HCI, and risk analytics.\nB.S. in Computer Information Technology, Minnesota State University. Completed May 2022. Minor in Technical Communication · GPA 3.60.\nPlanned study: Executive Ph.D. in Artificial Intelligence, University of the Cumberlands. Planned start: January 2027. Planned further study in artificial intelligence.",
+    "category": "Document",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "",
+    "aliases": []
+  },
+  {
+    "id": "skills-0",
+    "title": "Engineering",
+    "body": "SQL, Python, dbt, Apache Airflow, PySpark, pandas, Dimensional modeling, Batch ETL/ELT",
+    "category": "Skill",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "",
+    "aliases": []
+  },
+  {
+    "id": "skills-1",
+    "title": "Cloud and warehouses",
+    "body": "AWS Redshift, Athena, S3, EC2, IAM, Snowflake, Databricks, Unity Catalog, BigQuery",
+    "category": "Skill",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "",
+    "aliases": []
+  },
+  {
+    "id": "skills-2",
+    "title": "Quality and BI",
+    "body": "Snowflake Data Metric Functions, Source reconciliation, Lineage, Identifier masking, Git, Code review, Tableau, Forecasting, Cohort analysis",
+    "category": "Skill",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "",
+    "aliases": []
+  },
+  {
+    "id": "public-ai-himanshu",
+    "title": "AI Himanshu",
+    "body": "Personal. Status: Hosted demo. A hosted, source-grounded AI portfolio for exploring my experience, projects, and engineering decisions.\nApproach: The private local application uses Python, FastAPI, SQLite/FTS5 retrieval, and Qwen3 through Ollama. The public version uses a Cloudflare Worker with lexical retrieval over curated public summaries and Workers AI inference. Answers expose their supporting sources; reviewed credential-status questions use a fixed evidence summary without a model call.\nResults and current scope: The public demo is deployed and live Q&A was tested with the local server and Ollama switched off. The resume and project pages are served as static assets. If hosted inference is unavailable, chat can show matching public source excerpts. Citation identifier checks do not establish factual correctness.\nTools: Python, FastAPI, SQLite / FTS5, Ollama, Qwen3, Cloudflare Workers, Workers AI.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "AI Himanshu",
+    "aliases": [
+      "ai himanshu"
+    ]
+  },
+  {
+    "id": "public-uxlens",
+    "title": "UXLens",
+    "body": "Academic. Status: Academic prototype. An HCI assistant that turns a described interface problem into evidence-backed design recommendations.\nApproach: Semantic retrieval with all-MiniLM-L6-v2 finds HCI guidance. Local FLAN-T5 Small generates a short diagnosis; deterministic Python logic assembles the remaining sections. A Gradio interface exposes the retrieval trace.\nResults and current scope: The report records 80% Top-1 and 90% Top-3 expected-principle match on ten scenarios, plus five passing unit tests. One accessibility scenario missed. This small retrieval evaluation does not measure general AI accuracy, production readiness, or a human usability study.\nTools: Python, Gradio, Sentence Transformers, FLAN-T5.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "UXLens",
+    "aliases": [
+      "ux lens"
+    ]
+  },
+  {
+    "id": "public-order-fallout",
+    "title": "Order-fallout anomaly detection",
+    "body": "Professional. Status: In progress. Detect unusual order-processing failures and give operations a starting point for investigation.\nApproach: Transforms nested order data into typed daily features. Combines Isolation Forest, robust z-scores, and zero-run checks with MLflow registration and environment-specific Databricks delivery patterns.\nResults and current scope: The December 2026 source snapshot records staging deployment as pending. No production model performance or realized business impact is claimed.\nTools: Python, Databricks, scikit-learn, MLflow.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Order-fallout anomaly detection",
+    "aliases": [
+      "order fallout",
+      "anomaly detection"
+    ]
+  },
+  {
+    "id": "public-pricing-monitor",
+    "title": "Pricing monitor & alert pipeline",
+    "body": "Professional. Status: Phase 1 complete. Compare external device prices and availability against an internal reference, then deliver actionable changes.\nApproach: Configuration-driven extraction and reference matching feed dated outputs, history, and logs. Delivery uses completion markers, environment configuration, and a server handoff package.\nResults and current scope: Phase 1 is documented complete in November 2026. Sale-price and alert enhancements remain in progress in the December snapshot; an initial alert run is recorded.\nTools: Python, Snowflake, Google Drive, SQL.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Pricing monitor & alert pipeline",
+    "aliases": [
+      "pricing monitor",
+      "plug"
+    ]
+  },
+  {
+    "id": "public-genie",
+    "title": "Databricks Genie parity proof of concept",
+    "body": "Professional. Status: POC complete. Translate a governed Snowflake semantic view into a conversational analytics experience.\nApproach: Builds Genie instructions and SQL from reference definitions, then compares benchmark outputs with Snowflake results.\nResults and current scope: The supplied report records row-for-row parity on the benchmark queries. This is bounded source-parity validation, not universal natural-language query accuracy.\nTools: Databricks Genie, Snowflake, SQL.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Databricks Genie parity proof of concept",
+    "aliases": [
+      "genie"
+    ]
+  },
+  {
+    "id": "public-semantic-analytics",
+    "title": "Governed conversational analytics",
+    "body": "Professional. Status: Documented contribution. Make business definitions and trusted data relationships usable in conversational analysis.\nApproach: Models views, joins, metrics, filters, and validation queries so business-facing answers have a consistent semantic foundation.\nResults and current scope: Work is documented through semantic modeling and governed data products. No general accuracy rate is established.\nTools: Snowflake Cortex, SQL, Semantic modeling.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Governed conversational analytics",
+    "aliases": [
+      "semantic analytics"
+    ]
+  },
+  {
+    "id": "public-lakehouse",
+    "title": "Lakehouse migration & UAT",
+    "body": "Professional. Status: Contribution complete. Carry business definitions and downstream needs through a Snowflake-to-Databricks transition.\nApproach: Documents source objects, dependencies, access requirements, and business logic. Contributes business-unit UAT, catalog-placement remediation, and table sign-off.\nResults and current scope: My documented contribution is complete and I have moved off active migration engineering. This does not establish completion of the organization-wide migration.\nTools: Snowflake, Databricks, Unity Catalog, SQL.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Lakehouse migration & UAT",
+    "aliases": [
+      "lakehouse"
+    ]
+  },
+  {
+    "id": "public-governance",
+    "title": "Data stewardship & quality controls",
+    "body": "Professional. Status: Ongoing responsibilities. Improve trust in device-product data through ownership, definitions, lineage, and practical quality checks.\nApproach: Creates inventories, glossaries, dictionaries, and dependency documentation. Investigates freshness, nulls, duplicates, source discrepancies, and privacy-sensitive fields.\nResults and current scope: The reviewed profile records Data Steward responsibilities for Retail Wireless Device Products. Public descriptions exclude customer data and internal performance figures.\nTools: Snowflake, Databricks, Data quality, Governance.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Data stewardship & quality controls",
+    "aliases": [
+      "governance"
+    ]
+  },
+  {
+    "id": "public-command-center",
+    "title": "Device Services Command Center",
+    "body": "Professional. Status: Application complete. Bring device protection, trade-in, and financing information into one business-facing application.\nApproach: A Quick Suite experience combines overview, analysis, AI insights, alerts, detail, and export surfaces. Its workflow connects Tableau inputs, dated outputs, history, and failed-refresh flags.\nResults and current scope: The work profile describes the application as complete. This public case summary does not expose internal dashboards or commercial results.\nTools: Quick Suite, Tableau, Workflow automation.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Device Services Command Center",
+    "aliases": [
+      "command center"
+    ]
+  },
+  {
+    "id": "public-workflow",
+    "title": "Intake-to-delivery workflow orchestration",
+    "body": "Professional. Status: In progress. Connect team requests, sprint work, status history, and reviewable AI updates.\nApproach: Models intake, projects, subtasks, aging, and notifications in Airtable. Related agents log updates, draft digests, and route requests through tool integrations.\nResults and current scope: The end-to-end pipeline remains in progress. Drafting or routing does not imply that every message is sent autonomously.\nTools: Airtable, MCP, Agent workflows.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Intake-to-delivery workflow orchestration",
+    "aliases": [
+      "workflow"
+    ]
+  },
+  {
+    "id": "public-readouts",
+    "title": "AI-enabled KPI readouts & scorecards",
+    "body": "Professional. Status: Recurring delivery. Turn operational data into regular, understandable updates for business and leadership teams.\nApproach: Combines recurring KPI briefings, launch-order analysis, store scorecards, and device-sales or forecast exchanges with preparation, interpretation, and scheduling.\nResults and current scope: The reviewed profile documents recurring delivery work. Private distribution lists, store-level results, and employer forecasts are excluded.\nTools: SQL, Python, Tableau, Reporting.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "AI-enabled KPI readouts & scorecards",
+    "aliases": [
+      "readouts"
+    ]
+  },
+  {
+    "id": "public-forecasting",
+    "title": "Seasonal forecasting & scenario planning",
+    "body": "Professional. Status: Documented analysis. Connect calendar patterns and statistical forecasts to practical wireless planning questions.\nApproach: Compares ARIMA/SARIMAX, exponential smoothing, seasonal decomposition with ARIMA, and Prophet. Uses actual-versus-forecast checks, scenarios, and day-of-week allocations.\nResults and current scope: The professional evidence supports the modeling and interpretation process. Employer planning projections and unpublished numerical outcomes are not included.\nTools: Python, statsmodels, Prophet, Time series.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Seasonal forecasting & scenario planning",
+    "aliases": [
+      "tax refund",
+      "forecasting"
+    ]
+  },
+  {
+    "id": "public-promotions",
+    "title": "Promotion effectiveness analysis",
+    "body": "Professional. Status: In progress. Examine how sales change during a promotion and how much of the change persists afterward.\nApproach: Designs pre-promotion, launch, and later comparison windows with seasonal and calendar adjustments.\nResults and current scope: The model remains in progress in the work profile. Observational changes are not presented as proven causal effects.\nTools: Python, SQL, Baseline design, Analytics.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Promotion effectiveness analysis",
+    "aliases": [
+      "promotions"
+    ]
+  },
+  {
+    "id": "public-inventory",
+    "title": "Serialized inventory & shipment reconciliation",
+    "body": "Professional. Status: Documented contribution. Resolve differences between inventory, shipment, and device data before they affect business decisions.\nApproach: Aligns point-in-time definitions, earlier versus same-day shipment rules, product mappings, historical snapshots, and identifier masking.\nResults and current scope: The evidence documents reconciliation and data-definition work. Customer identifiers and internal inventory counts are not shared.\nTools: SQL, Snowflake, Data validation, Privacy.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Serialized inventory & shipment reconciliation",
+    "aliases": [
+      "inventory"
+    ]
+  },
+  {
+    "id": "public-retail-views",
+    "title": "Integrated retail intelligence",
+    "body": "Professional. Status: Ongoing reporting. Connect sales, activations, forecasts, allocations, inventory, and weeks of supply across retail channels.\nApproach: Builds consistent analytical views across indirect retail, national retail, web, watches, and tablets. Investigations cover device launches, cancellations, returns, and zero-stock stores.\nResults and current scope: Documented dashboards and analytical contributions support operational decisions; no unsupported business-impact percentage is claimed.\nTools: Tableau, SQL, Snowflake, Retail analytics.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Integrated retail intelligence",
+    "aliases": [
+      "retail views"
+    ]
+  },
+  {
+    "id": "public-wireless-lab",
+    "title": "Retail Wireless Data Science Lab",
+    "body": "Personal. Status: Independent portfolio studies. Explore churn risk and complaint forecasting with public wireless-related datasets.\nApproach: Uses public UCI and FCC data with reproducible Python notebooks, baseline comparisons, held-out or temporal evaluation, and documented limitations.\nResults and current scope: These are independent portfolio studies, not models deployed on Boost Mobile customer data. Code and project reports are available in the public wireless-data-science repository.\nTools: Python, Notebooks, Public data, Model evaluation.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Retail Wireless Data Science Lab",
+    "aliases": [
+      "wireless data science lab"
+    ]
+  },
+  {
+    "id": "public-entity-graph",
+    "title": "Wireless Entity Graph",
+    "body": "Personal. Status: Local prototype. Represent wireless concepts as a traceable, queryable semantic graph.\nApproach: Models seven entity classes in versioned RDF/OWL with provenance. Validates synthetic data with SHACL and explores SPARQL queries.\nResults and current scope: The supported scope is a local prototype. Cloud integration code was not deployed.\nTools: RDF / OWL, SHACL, SPARQL, Knowledge graphs.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Wireless Entity Graph",
+    "aliases": [
+      "wireless entity graph"
+    ]
+  },
+  {
+    "id": "public-carrierlens",
+    "title": "CarrierLens",
+    "body": "Professional. Status: Historical project. Capture and compare carrier offers across changing device and plan pages.\nApproach: Uses Python, Playwright, HTML or API capture, BeautifulSoup, canonical device identity, change detection, history, and reporting.\nResults and current scope: Sources describe both personal development and an employer-associated implementation. Current competitive-pricing ownership is no longer active; employer-associated source code is not offered here.\nTools: Python, Playwright, BeautifulSoup, Web data.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "CarrierLens",
+    "aliases": [
+      "carrierlens",
+      "carrier lens"
+    ]
+  },
+  {
+    "id": "public-azure-sentiment",
+    "title": "Azure sentiment-analysis chatbot",
+    "body": "Personal. Status: Local application. Connect a conversational interface to a managed sentiment-analysis service.\nApproach: A Python application integrates Azure AI Language with templates, dependency setup, and environment-based configuration.\nResults and current scope: The record supports a local application example. A public repository or hosted endpoint is not confirmed.\nTools: Python, Azure AI Language, NLP.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Azure sentiment-analysis chatbot",
+    "aliases": [
+      "azure sentiment"
+    ]
+  },
+  {
+    "id": "public-reviews",
+    "title": "Product review satisfaction analysis",
+    "body": "Academic. Status: Phase 1 exploratory analysis. Find the product-specific issues hidden behind an aggregate satisfaction rating.\nApproach: Explores 34,660 Datafiniti consumer-review records and 21 attributes. Checks missingness, product keys, unknown outcomes, source concentration, and keyword-based issue signals.\nResults and current scope: Exploratory analysis is documented. Sentiment modeling and topic analysis are proposed next steps. The sample is not established as representative of all Amazon customers.\nTools: Python, Pandas, EDA, Text analysis.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Product review satisfaction analysis",
+    "aliases": [
+      "amazon reviews",
+      "product reviews"
+    ]
+  },
+  {
+    "id": "public-dev-environment",
+    "title": "AI application delivery foundations",
+    "body": "Academic. Status: Academic exercise. Practice the path from a local Python interface to a reproducible project handoff.\nApproach: A small Gradio exercise covers dependencies, repository workflow, deployment steps, screenshots, and documentation associated with GitHub and Hugging Face Spaces.\nResults and current scope: This is a foundational development and delivery exercise. A currently live public endpoint is not confirmed.\nTools: Python, Gradio, GitHub, Hugging Face.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "AI application delivery foundations",
+    "aliases": [
+      "dev environment"
+    ]
+  },
+  {
+    "id": "public-risk-analytics",
+    "title": "Statistics & risk analytics exercises",
+    "body": "Academic. Status: Graduate coursework. Apply statistical learning and uncertainty methods to structured analytical problems.\nApproach: Coursework spans data preparation, regression, classification, clustering, and risk analysis, with attention to assumptions and responsible interpretation.\nResults and current scope: These are educational applications and exercises, not production risk systems or independently validated commercial models.\nTools: Statistics, Python, Excel, Risk analytics.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Statistics & risk analytics exercises",
+    "aliases": [
+      "risk analytics"
+    ]
+  },
+  {
+    "id": "public-deep-learning",
+    "title": "Deep learning & generative modeling studies",
+    "body": "Academic. Status: Graduate studies. Study the mechanics of image models, latent representations, and generative learning.\nApproach: TensorFlow and Keras study exercises cover MNIST, GANs, VAEs, encoding, decoding, and reconstruction.\nResults and current scope: The history records study designs and proposed implementations. Completed training runs or new performance results are not independently established.\nTools: TensorFlow, Keras, GANs, VAEs.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Deep learning & generative modeling studies",
+    "aliases": [
+      "deep learning"
+    ]
+  },
+  {
+    "id": "public-open-apps",
+    "title": "Business application explorations",
+    "body": "Professional. Status: In progress / backlog. Explore business interfaces for pricing, rate plans, frontline feedback, and seasonal analysis.\nApproach: The December work snapshot records pricing and rate-plan application work, offer-testing feedback, AI briefing enhancements, and holiday analysis.\nResults and current scope: These items remain open work or backlog in the reviewed snapshot, rather than completed products.\nTools: Application design, Analytics, Business AI.",
+    "category": "Project",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Business application explorations",
+    "aliases": [
+      "open apps"
+    ]
+  },
+  {
+    "id": "credential-evidence-public",
+    "title": "Credential preparation and evidence status",
+    "body": "No exam pass or credential award is confirmed by these reviewed records. This does not establish that none have been earned.\nDatabricks Generative AI Engineer Associate: Explicit preparation goal documented in November 2026; no passing result is confirmed.\nTableau Desktop certification - exact title unconfirmed: Historical preparation and exam-day intent are recorded; the current study status, exact title, and result are unconfirmed.\nSnowPro Advanced: Data Analyst: Preparation was explored; no active study schedule or passing result is confirmed.\nSnowPro Core: The credential pathway was explored; no award is confirmed.\nAWS Solutions Architect Associate: A possible pathway was recommended; no preparation commitment or award is confirmed.\nAWS Machine Learning Engineer Associate: A possible pathway was recommended; no preparation commitment or award is confirmed.\nSnowPro Advanced: Data Engineer: A possible pathway was recommended; no preparation commitment or award is confirmed.\nDatabricks Data Engineer Associate or Professional: Alternative pathways were recommended; no preparation commitment or award is confirmed.",
+    "category": "Document",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Certification preparation",
+    "aliases": [
+      "certifications",
+      "credentials"
+    ]
+  },
+  {
+    "id": "credential-status-ledger-v1",
+    "title": "Reviewed public credential status ledger",
+    "body": "{\"format\": \"credential_status_v1\", \"as_of\": \"2026-12-05\", \"coverage\": {\"source_id\": \"credential-evidence-public\", \"source_sha256\": \"f4d7ca6789fc037b8b8f67d7dd674e4d0c41acffffca766f241431af626eeb0f\", \"quote\": \"No exam pass or credential award is confirmed by these reviewed records. This does not establish that none have been earned.\"}, \"facts\": [{\"name\": \"Databricks Generative AI Engineer Associate\", \"status\": \"preparation_goal\", \"note\": \"Explicit preparation goal documented in November 2026; no passing result is confirmed.\", \"aliases\": [], \"evidence\": {\"source_id\": \"credential-evidence-public\", \"source_sha256\": \"f4d7ca6789fc037b8b8f67d7dd674e4d0c41acffffca766f241431af626eeb0f\", \"quote\": \"Databricks Generative AI Engineer Associate: Explicit preparation goal documented in November 2026; no passing result is confirmed.\"}}, {\"name\": \"Tableau Desktop certification - exact title unconfirmed\", \"status\": \"historical_preparation\", \"note\": \"Historical preparation and exam-day intent are recorded; the current study status, exact title, and result are unconfirmed.\", \"aliases\": [], \"evidence\": {\"source_id\": \"credential-evidence-public\", \"source_sha256\": \"f4d7ca6789fc037b8b8f67d7dd674e4d0c41acffffca766f241431af626eeb0f\", \"quote\": \"Tableau Desktop certification - exact title unconfirmed: Historical preparation and exam-day intent are recorded; the current study status, exact title, and result are unconfirmed.\"}}, {\"name\": \"SnowPro Advanced: Data Analyst\", \"status\": \"explored\", \"note\": \"Preparation was explored; no active study schedule or passing result is confirmed.\", \"aliases\": [], \"evidence\": {\"source_id\": \"credential-evidence-public\", \"source_sha256\": \"f4d7ca6789fc037b8b8f67d7dd674e4d0c41acffffca766f241431af626eeb0f\", \"quote\": \"SnowPro Advanced: Data Analyst: Preparation was explored; no active study schedule or passing result is confirmed.\"}}, {\"name\": \"SnowPro Core\", \"status\": \"explored\", \"note\": \"The credential pathway was explored; no award is confirmed.\", \"aliases\": [], \"evidence\": {\"source_id\": \"credential-evidence-public\", \"source_sha256\": \"f4d7ca6789fc037b8b8f67d7dd674e4d0c41acffffca766f241431af626eeb0f\", \"quote\": \"SnowPro Core: The credential pathway was explored; no award is confirmed.\"}}, {\"name\": \"AWS Solutions Architect Associate\", \"status\": \"recommended\", \"note\": \"A possible pathway was recommended; no preparation commitment or award is confirmed.\", \"aliases\": [], \"evidence\": {\"source_id\": \"credential-evidence-public\", \"source_sha256\": \"f4d7ca6789fc037b8b8f67d7dd674e4d0c41acffffca766f241431af626eeb0f\", \"quote\": \"AWS Solutions Architect Associate: A possible pathway was recommended; no preparation commitment or award is confirmed.\"}}, {\"name\": \"AWS Machine Learning Engineer Associate\", \"status\": \"recommended\", \"note\": \"A possible pathway was recommended; no preparation commitment or award is confirmed.\", \"aliases\": [], \"evidence\": {\"source_id\": \"credential-evidence-public\", \"source_sha256\": \"f4d7ca6789fc037b8b8f67d7dd674e4d0c41acffffca766f241431af626eeb0f\", \"quote\": \"AWS Machine Learning Engineer Associate: A possible pathway was recommended; no preparation commitment or award is confirmed.\"}}, {\"name\": \"SnowPro Advanced: Data Engineer\", \"status\": \"recommended\", \"note\": \"A possible pathway was recommended; no preparation commitment or award is confirmed.\", \"aliases\": [], \"evidence\": {\"source_id\": \"credential-evidence-public\", \"source_sha256\": \"f4d7ca6789fc037b8b8f67d7dd674e4d0c41acffffca766f241431af626eeb0f\", \"quote\": \"SnowPro Advanced: Data Engineer: A possible pathway was recommended; no preparation commitment or award is confirmed.\"}}, {\"name\": \"Databricks Data Engineer Associate or Professional\", \"status\": \"recommended\", \"note\": \"Alternative pathways were recommended; no preparation commitment or award is confirmed.\", \"aliases\": [], \"evidence\": {\"source_id\": \"credential-evidence-public\", \"source_sha256\": \"f4d7ca6789fc037b8b8f67d7dd674e4d0c41acffffca766f241431af626eeb0f\", \"quote\": \"Databricks Data Engineer Associate or Professional: Alternative pathways were recommended; no preparation commitment or award is confirmed.\"}}]}",
+    "category": "Document",
+    "source": "Curated public portfolio: reviewed profile and public resume; status snapshot December 5, 2026",
+    "status": "confirmed",
+    "audience": "public",
+    "updated": "2026-12-05",
+    "topic": "Certification preparation",
+    "aliases": [
+      "certifications"
+    ]
+  }
+]

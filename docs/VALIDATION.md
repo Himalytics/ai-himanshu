@@ -18,7 +18,7 @@ The model integrations in automated tests are mocked. These tests validate appli
 
 The owner separately reported successful live Cloudflare Q&A and tested the public website with the local server and Ollama off. That is evidence of a working hosted demo. It is not an independent uptime measurement or a load test.
 
-Earlier development included desktop/mobile UI checks and a rendered two-page PDF review. The current source uses that frontend and PDF. GitHub Actions has been prepared but cannot be described as passing until the repository is created and its workflow actually runs.
+Earlier development included desktop/mobile UI checks and a rendered two-page PDF review. The current source uses that frontend and PDF. GitHub Actions completed successfully for the first source publication (commit `208777fb5f2ea6abd436cd99e9946f5aa1f714aa`). [Verified workflow run](https://github.com/Himalytics/ai-himanshu/actions/runs/47579867853).
 
 ## Publication scope
 

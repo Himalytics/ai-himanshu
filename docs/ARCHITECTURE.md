@@ -18,7 +18,7 @@ flowchart TD
 
 Static assets are served by the asset binding. Only the selected API/health/owner-path prefixes invoke the Worker first. The public Worker has no database editing, document import, export, or owner-studio implementation.
 
-`static/portfolio.json` is the canonical public content source. The build creates `cloudflare/public`; the Worker imports the built public JSON. It derives small source records for identity, career, education, skills, credentials, and each project. Explicit project aliases restrict candidate records before lexical ranking. Up to four source records are passed to inference, each bounded to 2,200 characters. Recent messages are bounded to four entries of 1,800 characters. Output is capped at 550 tokens.
+`static/portfolio.json` is the canonical public content source. The build creates `hosting/public`; the Worker imports the built public JSON. It derives small source records for identity, career, education, skills, credentials, and each project. Explicit project aliases restrict candidate records before lexical ranking. Up to four source records are passed to inference, each bounded to 2,200 characters. Recent messages are bounded to four entries of 1,800 characters. Output is capped at 550 tokens.
 
 The Worker uses `@cf/google/gemma-4-26b-a4b-it`. Model availability is a deployment dependency. The model identifier is source-configured rather than selected by a visitor.
 

@@ -2,13 +2,7 @@
 
 ## Public deployment
 
-From `cloudflare/`, use `npm ci`, `npm test`, and `npm run check`. The final check is a Wrangler deployment dry run. To publish an authorized copy, sign into the correct account with `npx wrangler login`, then run `npm run deploy`.
-
-The existing live address is https://ai-himanshu.himalytics.workers.dev. The user verified live Q&A after stopping their local server and Ollama. This is a functional demo check, not an uptime or load-test result.
-
-The public deployment is manual. CI runs tests and a dry run; it has no deployment credentials and does not publish changes automatically. Changing the source or committing to GitHub does not automatically update the live site under this workflow.
-
-The public build reads only the canonical root `static/` assets. Review those public summaries and the resume PDF before deploying. Never replace that step with a copy of a working private database or source document directory.
+Follow the [Cloudflare deployment guide](DEPLOYMENT.md) to build, release, and smoke-test the public portfolio. Publishing is manual. GitHub Actions runs the automated checks and validates the Worker bundle with a dry run.
 
 ## Free-tier behavior
 

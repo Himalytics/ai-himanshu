@@ -18,8 +18,15 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover -s tests -v
       - run: python scripts/evaluate.py --output evaluation_results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-evaluation
+          path: evaluation_results.json
+          if-no-files-found: error
   web:
     runs-on: ubuntu-latest
+    env:
+      WRANGLER_SEND_METRICS: 'false'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -28,11 +35,11 @@ jobs:
         with:
           node-version: '24'
           cache: npm
-          cache-dependency-path: cloudflare/package-lock.json
+          cache-dependency-path: hosting/package-lock.json
       - run: node --test tests/test_markdown.mjs
       - run: npm ci
-        working-directory: cloudflare
+        working-directory: hosting
       - run: npm test
-        working-directory: cloudflare
+        working-directory: hosting
       - run: npm run check
-        working-directory: cloudflare
+        working-directory: hosting

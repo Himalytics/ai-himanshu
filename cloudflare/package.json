@@ -1,1 +1,0 @@
-{"name":"ai-himanshu-public","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"npm run build && node --test tests/*.mjs","deploy":"npm run build && wrangler deploy","check":"npm run build && wrangler deploy --dry-run"},"devDependencies":{"wrangler":"^4.0.0"}}

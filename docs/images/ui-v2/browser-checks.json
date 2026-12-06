@@ -1,0 +1,32 @@
+{
+  "checks": [
+    "portfolio loads and public owner controls stay hidden",
+    "architecture path and node explanations respond",
+    "theme, palette, and motion preference persist",
+    "system appearance follows operating-system changes",
+    "discipline and search filters combine and reset",
+    "bookmarks persist without losing keyboard focus",
+    "project layout preference persists",
+    "comparison cap and evidence-based side-by-side view work",
+    "project detail exposes scope and starts a contextual question",
+    "resume details and skill-to-project navigation work",
+    "command palette and search shortcuts support keyboard operation",
+    "composer protects a newer draft; safe citations open the correct evidence",
+    "conversation exports only on a visitor request",
+    "conversation text is absent from saved browser preferences",
+    "failed request preserves a newer draft",
+    "failed request restores an otherwise empty composer",
+    "new conversation clears in-memory history and export state",
+    "all four pages and display dialog fit 360, 390, 768, and 1440 px widths",
+    "display controls still work when browser storage is blocked",
+    "no uncaught browser JavaScript errors"
+  ],
+  "passed": 20,
+  "widths": [
+    360,
+    390,
+    768,
+    1440
+  ],
+  "chat": "intercepted fixture responses; no live inference"
+}

@@ -1,5 +1,13 @@
 # Validation
 
+## December 6, 2026 UI revision
+
+The redesigned public interface passes 69 automated tests (49 Python, 3 Markdown, and 17 hosting/state/asset tests), the Cloudflare build, and the deployment dry run. Twenty browser interaction groups cover display preferences, project exploration, keyboard navigation, résumé content, safe source citations, and composer success/failure behavior. Four page layouts and the display dialog were checked at 360, 390, 768, and 1440 px.
+
+Automated accessibility checks cover both themes and both accent palettes. See the scope, screenshots, repeatable browser checks, and limitations in [UI review](UI_REVIEW.md). Chat responses in these browser checks are fixtures; they do not establish live inference performance or answer accuracy.
+
+## Original source distribution
+
 Prepared December 5, 2026 for the clean source distribution.
 
 | Check | Observed result |
@@ -18,7 +26,7 @@ The model integrations in automated tests are mocked. These tests validate appli
 
 The owner separately reported successful live Cloudflare Q&A and tested the public website with the local server and Ollama off. That is evidence of a working hosted demo. It is not an independent uptime measurement or a load test.
 
-Earlier development included desktop/mobile UI checks and a rendered two-page PDF review. The current source uses that frontend and PDF. GitHub Actions completed successfully for the first source publication (commit `208777fb5f2ea6abd436cd99e9946f5aa1f714aa`). [Verified workflow run](https://github.com/Himalytics/ai-himanshu/actions/runs/47579867853).
+Earlier development included desktop/mobile UI checks and a rendered two-page PDF review. The current source retains the PDF; the December 6 revision replaces the frontend. GitHub Actions completed successfully for the first source publication (commit `208777fb5f2ea6abd436cd99e9946f5aa1f714aa`). [Verified workflow run](https://github.com/Himalytics/ai-himanshu/actions/runs/47579867853).
 
 ## Publication scope
 
@@ -27,3 +35,4 @@ The source tree was assembled through an explicit file list. It includes applica
 The allowlisted Cloudflare build was checked independently of the local companion. A public build does not contain owner_ui, himanshu, or a local database.
 
 See [Evaluation](EVALUATION.md) for the next answer-quality measurement. No independent answer-quality score is claimed for AI Himanshu.
+

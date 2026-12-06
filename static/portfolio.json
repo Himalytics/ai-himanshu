@@ -32,7 +32,8 @@
       "kind": "Personal",
       "featured": true,
       "deployment_url": "https://ai-himanshu.himalytics.workers.dev",
-      "deployment_verified": "2026-12-05"
+      "deployment_verified": "2026-12-05",
+      "repository_url": "https://github.com/Himalytics/ai-himanshu"
     },
     {
       "id": "uxlens",

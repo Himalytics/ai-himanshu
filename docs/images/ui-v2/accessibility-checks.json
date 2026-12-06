@@ -1,0 +1,74 @@
+{
+  "engine": "axe-core",
+  "scope": "WCAG 2 A/AA and WCAG 2.1 AA; Chromium desktop; automated checks do not establish full accessibility compliance",
+  "audits": [
+    {
+      "page": "dark-about",
+      "violations": []
+    },
+    {
+      "page": "dark-projects",
+      "violations": []
+    },
+    {
+      "page": "dark-resume",
+      "violations": []
+    },
+    {
+      "page": "dark-ask",
+      "violations": []
+    },
+    {
+      "page": "display-dialog",
+      "violations": []
+    },
+    {
+      "page": "light-about",
+      "violations": []
+    },
+    {
+      "page": "light-projects",
+      "violations": []
+    },
+    {
+      "page": "light-resume",
+      "violations": []
+    },
+    {
+      "page": "light-ask",
+      "violations": []
+    },
+    {
+      "page": "light-violet-about",
+      "violations": []
+    },
+    {
+      "page": "light-violet-projects",
+      "violations": []
+    },
+    {
+      "page": "light-violet-resume",
+      "violations": []
+    },
+    {
+      "page": "light-violet-ask",
+      "violations": []
+    },
+    {
+      "page": "dark-violet-about",
+      "violations": []
+    },
+    {
+      "page": "dark-violet-projects",
+      "violations": []
+    },
+    {
+      "page": "dark-violet-resume",
+      "violations": []
+    },
+    {
+      "page": "dark-violet-ask",
+      "violations": []
+    }
+  ]
+}

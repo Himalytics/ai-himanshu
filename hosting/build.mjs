@@ -8,6 +8,8 @@ const assets = new Map([
   ['index.html', 'index.html'],
   ['app.js', 'static/app.js'],
   ['chat-state.js', 'static/chat-state.js'],
+  ['theme.js', 'static/theme.js'],
+  ['ui-state.js', 'static/ui-state.js'],
   ['markdown.js', 'static/markdown.js'],
   ['style.css', 'static/style.css'],
   ['portfolio.json', 'static/portfolio.json'],
@@ -35,3 +37,4 @@ await writeFile(new URL('_headers', output), `/*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'
 `);
 console.log(`Built ${assets.size} allowlisted public assets.`);
+

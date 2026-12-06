@@ -10,6 +10,8 @@ The project emphasizes evidence and operating boundaries: project-specific retri
 
 ![AI Himanshu portfolio interface](docs/images/portfolio.png)
 
+[Interactive UI review and screenshots](docs/UI_REVIEW.md)
+
 ## What runs where
 
 | Path | Retrieval and inference | Knowledge and controls |
@@ -21,8 +23,12 @@ The public website continues to work while the local server and Ollama are off. 
 
 ## Features
 
-- About, searchable project catalog, project details, resume page, and PDF download.
-- Source excerpts behind conversational answers, collapsed until opened.
+- Midnight/daylight/system themes, cyan/violet accents, and reduced-motion preferences.
+- Searchable project catalog with scope/status filters, saved projects, grid/list views, and side-by-side comparison.
+- Interactive project details, expandable resume, skill-to-project navigation, PDF download, and print view.
+- Ctrl/⌘ K navigation and responsive mobile controls.
+- Clickable source citations and an evidence drawer; excerpts are collapsed by default.
+- Optional conversation download and copy-answer controls.
 - Named-project boundaries that reduce accidental mixing of adjacent project descriptions.
 - Credential states that distinguish documented awards, preparation, historical interest, exploration, and recommendations.
 - A composer that clears at submission, preserves a newer draft during inference, and offers recovery after failure.
@@ -124,3 +130,4 @@ The public repo includes application code, published professional summaries, and
 - [Retail Wireless Data Science Lab](https://github.com/Himalytics/wireless-data-science): separate public-data modeling and evaluation studies.
 
 Author: [Himanshu Jadaun](https://www.linkedin.com/in/himanshu-j-38311512b/) · [GitHub](https://github.com/Himalytics)
+

@@ -10,10 +10,11 @@ test('the public package contains exactly the approved files from the main proje
   const names = await readdir(new URL('static/', output));
   assert.deepEqual(names.sort(), [
     'Himanshu_Jadaun_Resume.pdf', 'app.js', 'chat-state.js', 'favicon.svg',
-    'markdown.js', 'portfolio.json', 'style.css',
+    'markdown.js', 'portfolio.json', 'style.css', 'theme.js', 'ui-state.js',
   ]);
   for (const name of names) {
     assert.deepEqual(await readFile(new URL('static/' + name, output)), await readFile(new URL(name, source)));
   }
   assert.deepEqual(await readFile(new URL('index.html', output)), await readFile(new URL('index.html', source)));
 });
+

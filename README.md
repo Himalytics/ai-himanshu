@@ -32,10 +32,10 @@ The public website continues to work while the local server and Ollama are off. 
 
 ## Run the public application locally
 
-Requirements: Node.js 24 or newer and npm. The published deployment was also exercised on Node.js 26.
+Use Node.js 22.12 or newer and npm.
 
 ```bash
-cd cloudflare
+cd hosting
 npm ci
 npm test
 npm run check
@@ -82,7 +82,7 @@ python scripts/evaluate.py --output evaluation_results.json
 For the public Worker:
 
 ```bash
-cd cloudflare
+cd hosting
 npm ci
 npm test
 npm run check
@@ -92,9 +92,7 @@ Model calls in the automated tests are mocked. The tiny synthetic retrieval fixt
 
 ## Publish your own copy
 
-The current live site belongs to Himanshu. To deploy your own copy, replace the public profile, project content, social links, and PDF in `static/`; change the Worker name in `cloudflare/wrangler.jsonc`; then run `npx wrangler login` and `npm run deploy` from `cloudflare/`.
-
-The build copies an explicit list of eight frontend assets. It does not copy the local Python app, owner interface, database, source documents, or private records. Keep Workers Free if you intend to stay within its no-charge allowance. Current documented free allocations and account requirements can change; see [Operations](docs/OPERATIONS.md) and the official provider links there.
+See the [Cloudflare deployment guide](docs/DEPLOYMENT.md) for release and smoke-test commands. [Operations](docs/OPERATIONS.md) covers account limits and local workspace management.
 
 This source distribution is self-contained. The earlier incremental update ZIPs are installation history, not dependencies.
 
@@ -102,8 +100,8 @@ This source distribution is self-contained. The earlier incremental update ZIPs 
 
 | Path | Responsibility |
 | --- | --- |
-| `cloudflare/src/worker.js` | Public API, bounded input/context, lexical retrieval, reviewed credential response, inference and evidence fallback |
-| `cloudflare/build.mjs` | Allowlisted public asset build |
+| `hosting/src/worker.js` | Public API, bounded input/context, lexical retrieval, reviewed credential response, inference and evidence fallback |
+| `hosting/build.mjs` | Allowlisted public asset build |
 | `static/` | Canonical frontend, public summaries, and public resume PDF |
 | `himanshu/main.py` | FastAPI routes, private authentication, input validation, import guard, chat orchestration |
 | `himanshu/store.py` | SQLite records, sentence-aware chunks, FTS5/BM25, audience filters and local request counters |
@@ -111,7 +109,7 @@ This source distribution is self-contained. The earlier incremental update ZIPs 
 | `himanshu/engine.py` | Bounded prompts, local model integration, citation identifier validation |
 | `owner_ui/` | Private record-management interface; not included in the Cloudflare build |
 | `data/` | Curated public seed and synthetic private setup example |
-| `tests/` and `cloudflare/tests/` | Automated regression checks with mocked inference |
+| `tests/` and `hosting/tests/` | Automated regression checks with mocked inference |
 | `docs/` | Architecture, decisions, data model, validation, operation, and interview notes |
 
 ## Scope and limits

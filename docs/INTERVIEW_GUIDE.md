@@ -8,7 +8,7 @@ I built AI Himanshu as a professional portfolio with cited Q&A. The private comp
 
 | Question | Evidence in this repository |
 | --- | --- |
-| How do you stop unrelated project details entering an answer? | Topic metadata and aliases in `himanshu/store.py`; named-project regressions in `tests/test_scoped_retrieval.py`; public alias filtering in `cloudflare/src/worker.js`. |
+| How do you stop unrelated project details entering an answer? | Topic metadata and aliases in `himanshu/store.py`; named-project regressions in `tests/test_scoped_retrieval.py`; public alias filtering in `hosting/src/worker.js`. |
 | Why use deterministic status lookup? | `himanshu/credential_status.py` and its source-fingerprint tests; explicit categories prevent recommendations becoming claimed credentials. |
 | How do local and hosted execution differ? | Separate rows in the README and separate request paths in `docs/ARCHITECTURE.md`. The hosted model/retriever does not promise local answer parity. |
 | How do you keep private context out of the website? | Server audience filters and private route gating locally; a separate allowlisted Cloudflare build with no database or owner endpoints. |

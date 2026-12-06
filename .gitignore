@@ -16,6 +16,5 @@ private/
 node_modules/
 .wrangler/
 .dev.vars
-cloudflare/public/
 dist/
 evaluation_results.json

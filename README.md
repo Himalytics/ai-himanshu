@@ -94,6 +94,8 @@ npm test
 npm run check
 ```
 
+The [30-question recruiter development benchmark](docs/RECRUITER_BENCHMARK.md) adds source-anchored expected content, manual review criteria, and opt-in hosted response capture. Its live responses have not yet been scored.
+
 Model calls in the automated tests are mocked. The tiny synthetic retrieval fixture is a regression check, not a real-world accuracy benchmark. UXLens's separate academic evaluation is not an AI Himanshu benchmark. See [Validation](docs/VALIDATION.md).
 
 ## Publish your own copy

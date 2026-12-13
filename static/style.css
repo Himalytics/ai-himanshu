@@ -4703,3 +4703,18 @@ dialog[open] {
     animation: none;
   }
 }
+
+@media screen and (max-width: 570px) {
+  main,
+  .site-footer {
+    margin-inline: auto;
+  }
+  /* Keep the name and all navigation controls usable at narrow widths. */
+  .brand-name small {
+    display: none;
+  }
+  .hero-copy,
+  .engineering-inner > div {
+    min-width: 0;
+  }
+}

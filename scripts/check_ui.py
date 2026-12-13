@@ -79,7 +79,7 @@ with tempfile.TemporaryDirectory() as tmp:
   for width in [360,390,768,1440]:
    page.set_viewport_size({'width':width,'height':844 if width<1000 else 1000})
    for route in ['about','projects','resume','ask']:
-    page.goto(base+'/#'+route);page.locator('#'+route).wait_for();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,route)
+    page.goto(base+'/#'+route);page.locator('#'+route).wait_for();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,route,page.evaluate("()=>[...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+1}).slice(0,12).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width}))"))
     if width==390:page.screenshot(path=f'docs/images/ui-v3/{route}-mobile.png',full_page=True)
    if width<570:
     page.locator('#mobile-menu').click();expect(page.locator('#main-nav')).to_have_class('open');page.get_by_role('link',name='Projects',exact=True).click();expect(page.locator('#mobile-menu')).to_have_attribute('aria-expanded','false')

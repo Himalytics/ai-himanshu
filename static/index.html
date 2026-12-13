@@ -85,19 +85,18 @@
               AI Data Engineer II <span>@ Boost Mobile</span>
             </div>
             <h1 id="home-title">
-              I build systems<br />that make data<br /><span
-                class="gradient-text"
-                >work smarter.</span
+              From complex data<br />to systems<br /><span class="gradient-text"
+                >people can use.</span
               >
             </h1>
             <p class="hero-description">
-              Reliable pipelines. Thoughtful analytics. Useful AI.<br />I
-              connect complex business questions with systems people can
-              understand, trust, and use.
+              Data engineering, analytics, and applied AI. <br />Explore the
+              work, the decisions behind it, and what the evidence actually
+              shows.
             </p>
             <div class="hero-actions">
-              <a class="button primary" href="#projects"
-                >Explore my work <span data-icon="arrow"></span></a
+              <a id="start-exploring" class="button primary" href="#projects"
+                >Find your starting point <span data-icon="arrow"></span></a
               ><a class="button secondary" href="#ask"
                 >Ask AI Himanshu <span data-icon="spark"></span
               ></a>
@@ -110,61 +109,105 @@
               ></a>
             </div>
           </div>
-          <div class="system-visual">
-            <div class="visual-top">
-              <span class="eyebrow">EXPLORE THE SYSTEM</span
-              ><span class="visual-corner">01 / 02</span>
+          <section class="work-spotlight" aria-labelledby="spotlight-title">
+            <div class="spotlight-top">
+              <span class="eyebrow">INSIDE THE WORK</span
+              ><span id="spotlight-count" class="mono">01 / 03</span>
             </div>
-            <div
-              class="segmented path-switch"
-              role="group"
-              aria-label="Explore an execution path"
-            >
-              <button data-path="public" aria-pressed="true">Hosted demo</button
-              ><button data-path="local" aria-pressed="false">
-                Local workspace
-              </button>
+            <div class="spotlight-stage" aria-hidden="true">
+              <div class="stage-grid"></div>
+              <span class="stage-orbit orbit-one"></span
+              ><span class="stage-orbit orbit-two"></span
+              ><span
+                id="spotlight-symbol"
+                class="spotlight-symbol"
+                data-icon="spark"
+              ></span
+              ><span id="spotlight-stage-label" class="stage-label"
+                >APPLIED AI</span
+              ><span class="stage-caption">QUESTION → EVIDENCE → CLARITY</span>
             </div>
-            <div class="system-map">
-              <div class="map-track" aria-hidden="true"></div>
-              <button class="map-node" data-node="0" aria-pressed="false">
-                <span class="node-icon" data-icon="chat"></span
-                ><span
-                  ><small>01 / INPUT</small
-                  ><strong id="node-0">A good question</strong></span
-                ><span class="node-indicator"></span></button
-              ><button class="map-node" data-node="1" aria-pressed="true">
-                <span class="node-icon" data-icon="layers"></span
-                ><span
-                  ><small>02 / GROUNDING</small
-                  ><strong id="node-1">Reviewed evidence</strong></span
-                ><span class="node-indicator"></span></button
-              ><button class="map-node" data-node="2" aria-pressed="false">
-                <span class="node-icon" data-icon="spark"></span
-                ><span
-                  ><small>03 / INTELLIGENCE</small
-                  ><strong id="node-2">Hosted generation</strong></span
-                ><span class="node-indicator"></span></button
-              ><button class="map-node" data-node="3" aria-pressed="false">
-                <span class="node-icon" data-icon="check"></span
-                ><span
-                  ><small>04 / CLARITY</small
-                  ><strong id="node-3">Answers with sources</strong></span
-                ><span class="node-indicator"></span>
-              </button>
+            <div class="spotlight-content">
+              <div class="spotlight-meta">
+                <span id="spotlight-kind">Personal</span
+                ><span id="spotlight-status" class="status-badge"
+                  >Hosted demo</span
+                >
+              </div>
+              <h2 id="spotlight-title">AI Himanshu</h2>
+              <div
+                class="story-tabs"
+                id="spotlight-tabs"
+                role="tablist"
+                aria-label="Explore the featured project"
+              >
+                <button
+                  id="spotlight-tab-summary"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="spotlight-panel"
+                  data-story="summary"
+                >
+                  The idea
+                </button>
+                <button
+                  id="spotlight-tab-approach"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="spotlight-panel"
+                  tabindex="-1"
+                  data-story="approach"
+                >
+                  How it works
+                </button>
+                <button
+                  id="spotlight-tab-result"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="spotlight-panel"
+                  tabindex="-1"
+                  data-story="result"
+                >
+                  Evidence & scope
+                </button>
+              </div>
+              <div
+                id="spotlight-panel"
+                role="tabpanel"
+                tabindex="0"
+                aria-labelledby="spotlight-tab-summary"
+              >
+                <p id="spotlight-copy">
+                  Explore a source-grounded portfolio, one project at a time.
+                </p>
+              </div>
+              <div class="spotlight-bottom">
+                <button id="spotlight-open" class="text-link">
+                  Read the case study <span data-icon="arrow"></span>
+                </button>
+                <div class="spotlight-arrows">
+                  <button
+                    id="spotlight-prev"
+                    class="icon-button"
+                    aria-label="Previous featured project"
+                  >
+                    <span data-icon="arrow"></span></button
+                  ><button
+                    id="spotlight-next"
+                    class="icon-button"
+                    aria-label="Next featured project"
+                  >
+                    <span data-icon="arrow"></span>
+                  </button>
+                </div>
+              </div>
+              <span
+                id="spotlight-announcement"
+                class="sr-only"
+                role="status"
+              ></span>
             </div>
-            <div class="map-detail" aria-live="polite">
-              <span id="map-detail-label">REVIEWED EVIDENCE</span>
-              <p id="map-detail-text">
-                Public project summaries are selected before a question reaches
-                the model.
-              </p>
-            </div>
-            <div class="visual-bottom">
-              <span><i class="status-dot"></i> Source-grounded by design</span
-              ><span data-icon="code"></span>
-            </div>
-          </div>
+          </section>
         </div>
         <div class="overview-strip">
           <div>
@@ -183,20 +226,121 @@
             </p>
           </div>
         </div>
-        <div class="section-head">
+        <div class="section-head" id="selected-work">
           <div>
-            <div class="eyebrow">BUILT WITH INTENT</div>
-            <h2>Selected work<span class="accent">.</span></h2>
+            <div class="eyebrow">FIND YOUR STARTING POINT</div>
+            <h2>What brings you here<span class="accent">?</span></h2>
             <p>
-              A closer look at the systems, questions, and tradeoffs behind my
-              work.
+              Choose a focus. Get a shorter path to the work that matters to
+              you.
             </p>
           </div>
-          <a class="text-link" href="#projects"
+          <a id="focus-explore" class="text-link" href="#projects"
             >Explore all projects <span data-icon="arrow"></span
           ></a>
         </div>
+        <div
+          id="focus-controls"
+          class="focus-controls"
+          role="group"
+          aria-label="Choose a work focus"
+        >
+          <button data-focus="All" aria-pressed="true">Selected work</button
+          ><button data-focus="Data Engineering" aria-pressed="false">
+            Data engineering</button
+          ><button data-focus="Applied AI" aria-pressed="false">
+            Applied AI</button
+          ><button data-focus="Data Science" aria-pressed="false">
+            Data science</button
+          ><button data-focus="Analytics" aria-pressed="false">
+            Analytics
+          </button>
+        </div>
+        <p id="focus-description" class="focus-description" role="status">
+          Four starting points across the work. Every case study includes its
+          current scope.
+        </p>
         <div id="featured-projects" class="projects-grid featured-grid"></div>
+        <details class="engineering-disclosure">
+          <summary>
+            <span
+              ><span class="eyebrow">CURIOUS ABOUT THIS WEBSITE?</span
+              ><strong>Look under the hood.</strong></span
+            ><span class="disclosure-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="engineering-inner">
+            <div>
+              <h2>
+                Two ways to run.<br /><span class="gradient-text"
+                  >One evidence-first idea.</span
+                >
+              </h2>
+              <p>
+                Explore the hosted demo and private local companion. Select a
+                stage to see what happens there.
+              </p>
+              <a class="text-link" href="#projects/ai-himanshu"
+                >Read the AI Himanshu case study <span data-icon="arrow"></span
+              ></a>
+            </div>
+            <div class="system-visual">
+              <div class="visual-top">
+                <span class="eyebrow">EXPLORE THE SYSTEM</span
+                ><span class="visual-corner">01 / 02</span>
+              </div>
+              <div
+                class="segmented path-switch"
+                role="group"
+                aria-label="Explore an execution path"
+              >
+                <button data-path="public" aria-pressed="true">
+                  Hosted demo</button
+                ><button data-path="local" aria-pressed="false">
+                  Local workspace
+                </button>
+              </div>
+              <div class="system-map">
+                <div class="map-track" aria-hidden="true"></div>
+                <button class="map-node" data-node="0" aria-pressed="false">
+                  <span class="node-icon" data-icon="chat"></span
+                  ><span
+                    ><small>01 / INPUT</small
+                    ><strong id="node-0">A good question</strong></span
+                  ><span class="node-indicator"></span></button
+                ><button class="map-node" data-node="1" aria-pressed="true">
+                  <span class="node-icon" data-icon="layers"></span
+                  ><span
+                    ><small>02 / GROUNDING</small
+                    ><strong id="node-1">Reviewed evidence</strong></span
+                  ><span class="node-indicator"></span></button
+                ><button class="map-node" data-node="2" aria-pressed="false">
+                  <span class="node-icon" data-icon="spark"></span
+                  ><span
+                    ><small>03 / INTELLIGENCE</small
+                    ><strong id="node-2">Hosted generation</strong></span
+                  ><span class="node-indicator"></span></button
+                ><button class="map-node" data-node="3" aria-pressed="false">
+                  <span class="node-icon" data-icon="check"></span
+                  ><span
+                    ><small>04 / CLARITY</small
+                    ><strong id="node-3">Answers with sources</strong></span
+                  ><span class="node-indicator"></span>
+                </button>
+              </div>
+              <div class="map-detail" aria-live="polite">
+                <span id="map-detail-label">REVIEWED EVIDENCE</span>
+                <p id="map-detail-text">
+                  Public project summaries are selected before a question
+                  reaches the model.
+                </p>
+              </div>
+              <div class="visual-bottom">
+                <span><i class="status-dot"></i> Source-grounded by design</span
+                ><span data-icon="code"></span>
+              </div>
+            </div>
+          </div>
+        </details>
         <div class="perspective">
           <div>
             <div class="eyebrow">THE WAY I WORK</div>
@@ -310,32 +454,39 @@
             Analytics
           </button>
         </div>
-        <div class="filter-row">
-          <div>
-            <label
-              >Scope<select id="kind-filter">
-                <option value="All">All scopes</option>
-                <option>Professional</option>
-                <option>Personal</option>
-                <option>Academic</option>
-              </select></label
-            ><label
-              >Status<select id="status-filter">
-                <option value="All">All statuses</option>
-                <option value="delivered">Delivered / documented</option>
-                <option value="progress">In progress / ongoing</option>
-                <option value="prototype">Prototypes / studies</option>
-              </select></label
-            ><label
-              >Sort<select id="sort-projects">
-                <option value="featured">Featured first</option>
-                <option value="name">Project name</option>
-                <option value="area">Discipline</option>
-              </select></label
-            >
+        <details id="advanced-filters" class="advanced-filters">
+          <summary>
+            Scope, status & sorting <span aria-hidden="true">+</span>
+          </summary>
+          <div class="filter-row">
+            <div>
+              <label
+                >Scope<select id="kind-filter">
+                  <option value="All">All scopes</option>
+                  <option>Professional</option>
+                  <option>Personal</option>
+                  <option>Academic</option>
+                </select></label
+              ><label
+                >Status<select id="status-filter">
+                  <option value="All">All statuses</option>
+                  <option value="delivered">Delivered / documented</option>
+                  <option value="progress">In progress / ongoing</option>
+                  <option value="prototype">Prototypes / studies</option>
+                </select></label
+              ><label
+                >Sort<select id="sort-projects">
+                  <option value="featured">Featured first</option>
+                  <option value="name">Project name</option>
+                  <option value="area">Discipline</option>
+                </select></label
+              >
+            </div>
+            <button id="reset-filters" class="text-button">
+              Reset filters
+            </button>
           </div>
-          <button id="reset-filters" class="text-button">Reset filters</button>
-        </div>
+        </details>
         <p id="project-count" class="result-count" aria-live="polite"></p>
         <div id="all-projects" class="projects-grid"></div>
         <div id="no-projects" class="empty-state" hidden>
@@ -580,6 +731,14 @@
         Compare <span data-icon="arrow"></span>
       </button>
     </div>
+    <button
+      id="back-top"
+      class="back-top icon-button"
+      aria-label="Back to top"
+      hidden
+    >
+      <span data-icon="send"></span>
+    </button>
     <div id="toast" class="toast" role="status" hidden></div>
     <dialog
       id="display-dialog"
@@ -679,12 +838,55 @@
       <div class="project-detail">
         <div class="detail-main">
           <span id="detail-status" class="status-badge"></span>
-          <h2 id="detail-title"></h2>
+          <h2 id="detail-title" tabindex="-1"></h2>
           <p id="detail-summary" class="detail-summary"></p>
-          <h3>Approach</h3>
-          <p id="detail-approach"></p>
-          <h3>Results & current scope</h3>
-          <p id="detail-result"></p>
+          <div
+            id="detail-tabs"
+            class="story-tabs"
+            role="tablist"
+            aria-label="Project case study sections"
+          >
+            <button
+              id="detail-tab-result"
+              role="tab"
+              aria-selected="true"
+              aria-controls="detail-panel-result"
+              data-detail="result"
+            >
+              Results & scope
+            </button>
+            <button
+              id="detail-tab-approach"
+              role="tab"
+              aria-selected="false"
+              aria-controls="detail-panel-approach"
+              data-detail="approach"
+              tabindex="-1"
+            >
+              How it works
+            </button>
+          </div>
+          <section
+            id="detail-panel-result"
+            class="detail-panel"
+            role="tabpanel"
+            aria-labelledby="detail-tab-result"
+            tabindex="0"
+          >
+            <h3>Documented results & current scope</h3>
+            <p id="detail-result"></p>
+          </section>
+          <section
+            id="detail-panel-approach"
+            class="detail-panel"
+            role="tabpanel"
+            aria-labelledby="detail-tab-approach"
+            tabindex="0"
+            hidden
+          >
+            <h3>Implementation approach</h3>
+            <p id="detail-approach"></p>
+          </section>
           <button id="ask-project" class="button primary">
             Ask AI about this project <span data-icon="spark"></span>
           </button>
@@ -709,8 +911,19 @@
               >Open live demo <span data-icon="arrow"></span
             ></a>
           </div>
+          <button id="share-project" class="button small outline">
+            <span data-icon="copy"></span> Copy project link
+          </button>
           <p id="detail-source" class="provenance"></p>
         </aside>
+      </div>
+      <div class="case-navigation">
+        <button id="previous-project" class="text-link">
+          <span data-icon="arrow"></span> Previous project</button
+        ><span id="detail-position" class="mono"></span
+        ><button id="next-project" class="text-link">
+          Next project <span data-icon="arrow"></span>
+        </button>
       </div>
     </dialog>
     <dialog

@@ -68,3 +68,33 @@ export function validSaved(value, projects) {
       ]
     : [];
 }
+
+// These helpers use only reviewed project data and allowlisted hash routes.
+export function parseRoute(hash, projects = []) {
+  const [page, id, ...extra] = String(hash).replace(/^#/, "").split("/");
+  const allowed = ["about", "projects", "resume", "ask"];
+  const valid = allowed.includes(page) ? page : "about";
+  return {
+    page: valid,
+    project:
+      valid === "projects" && !extra.length
+        ? projects.find((p) => p.id === id) || null
+        : null,
+  };
+}
+export function featuredForFocus(projects, focus = "All") {
+  const matching =
+    focus === "All"
+      ? projects.filter((p) => p.featured)
+      : projects.filter((p) => p.area === focus);
+  return [...matching]
+    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
+    .slice(0, 4);
+}
+export function adjacentProject(projects, id, direction) {
+  const index = projects.findIndex((p) => p.id === id);
+  if (index < 0 || !projects.length) return null;
+  return projects[
+    (index + (direction < 0 ? -1 : 1) + projects.length) % projects.length
+  ];
+}

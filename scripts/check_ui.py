@@ -7,6 +7,7 @@ import os,sys,threading,tempfile,socket,time,json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 os.chdir(ROOT)
+Path('docs/images/ui-v3').mkdir(parents=True,exist_ok=True)
 sys.path.insert(0,str(ROOT))
 import uvicorn
 from himanshu.main import create_app
@@ -28,7 +29,12 @@ with tempfile.TemporaryDirectory() as tmp:
   page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   base=f'http://127.0.0.1:{port}'
   page.goto(base);expect(page.locator('#featured-projects .project-card')).to_have_count(4);expect(page.locator('#studio-link')).to_be_hidden();check('portfolio loads and public owner controls stay hidden')
-  page.get_by_role('button',name='Local workspace',exact=True).click();expect(page.locator('#node-1')).to_have_text('SQLite / FTS5');page.locator('[data-node="2"]').click();expect(page.locator('#map-detail-text')).to_contain_text('Qwen3');check('architecture path and node explanations respond')
+  page.locator('.engineering-disclosure summary').click();page.get_by_role('button',name='Local workspace',exact=True).click();expect(page.locator('#node-1')).to_have_text('SQLite / FTS5');page.locator('[data-node="2"]').click();expect(page.locator('#map-detail-text')).to_contain_text('Qwen3');check('architecture path and node explanations respond')
+  page.locator('#spotlight-next').click();expect(page.locator('#spotlight-title')).to_have_text('UXLens');page.locator('#spotlight-tab-result').click();expect(page.locator('#spotlight-copy')).to_contain_text('five passing unit tests');page.locator('#spotlight-tab-result').press('Home');expect(page.locator('#spotlight-tab-summary')).to_have_attribute('aria-selected','true');check('featured story switches projects and supports keyboard tabs')
+  page.locator('[data-focus="Data Engineering"]').click();assert page.locator('#featured-projects .project-card').count()<=4;expect(page.locator('#featured-projects')).not_to_contain_text('UXLens');page.locator('#focus-explore').click();expect(page.locator('#all-projects .project-card')).to_have_count(7);page.goto(base+'/#about');page.locator('[data-focus="All"]').click();check('work focus curates relevant projects and carries the discipline into the explorer')
+  page.goto(base+'/#projects/uxlens');expect(page.locator('#project-dialog')).to_be_visible();context.grant_permissions(['clipboard-read','clipboard-write'],origin=base);page.locator('#share-project').click();expect(page.locator('#toast')).to_contain_text('Project link copied');assert page.evaluate('navigator.clipboard.readText()').endswith('#projects/uxlens');expect(page.locator('#detail-panel-result')).to_be_visible();page.locator('#detail-tab-approach').click();expect(page.locator('#detail-approach')).to_contain_text('FLAN-T5');page.locator('#detail-tab-approach').press('Home');expect(page.locator('#detail-panel-result')).to_be_visible();page.locator('#next-project').click();expect(page.locator('#detail-title')).to_have_text('Order-fallout anomaly detection');assert page.url.endswith('#projects/order-fallout');page.reload();expect(page.locator('#detail-title')).to_have_text('Order-fallout anomaly detection');page.keyboard.press('Escape');expect(page.locator('#project-dialog')).not_to_be_visible();page.goto(base+'/#projects/unknown');expect(page.locator('#project-dialog')).not_to_be_visible();check('shareable case-study routes, refresh, keyboard sections and adjacent navigation work')
+  page.goto(base+'/#about');page.locator('#spotlight-open').click();expect(page.locator('#project-dialog')).to_be_visible();page.go_back();expect(page.locator('#project-dialog')).not_to_be_visible();expect(page.locator('#about')).to_be_visible();check('browser Back dismisses the project route and restores the overview')
+  page.goto(base+'/#projects');page.locator('#advanced-filters summary').click();page.locator('#kind-filter').select_option('Academic');assert page.locator('#all-projects .project-card').count()>0;expect(page.locator('#all-projects')).not_to_contain_text('PROFESSIONAL');page.locator('#reset-filters').click();page.locator('#advanced-filters summary').click();page.goto(base+'/#about');check('secondary scope filters disclose on request and reset correctly')
   page.get_by_role('button',name='Theme and display settings').click();page.get_by_role('button',name='Daylight').click();expect(page.locator('html')).to_have_attribute('data-theme','light');page.get_by_role('button',name='Violet + cyan').click();expect(page.locator('html')).to_have_attribute('data-palette','violet');page.get_by_role('switch',name='Reduce motion',exact=True).click();page.get_by_role('button',name='Close display settings').click();page.reload();expect(page.locator('html')).to_have_attribute('data-theme','light');expect(page.locator('html')).to_have_attribute('data-palette','violet');expect(page.locator('html')).to_have_attribute('data-motion','reduced');check('theme, palette, and motion preference persist')
   page.get_by_role('button',name='Theme and display settings').click();page.get_by_role('button',name='System',exact=False).click();page.emulate_media(color_scheme='dark');expect(page.locator('html')).to_have_attribute('data-theme','dark');page.emulate_media(color_scheme='light');expect(page.locator('html')).to_have_attribute('data-theme','light');page.get_by_role('button',name='Midnight').click();page.get_by_role('button',name='Cyan + violet').click();page.get_by_role('button',name='Close display settings').click();check('system appearance follows operating-system changes')
   page.goto(base+'/#projects');expect(page.locator('#all-projects .project-card')).to_have_count(24)
@@ -37,8 +43,8 @@ with tempfile.TemporaryDirectory() as tmp:
   page.get_by_role('button',name='Save AI Himanshu',exact=True).click();expect(page.locator('#saved-count')).to_have_text('1');expect(page.get_by_role('button',name='Unsave AI Himanshu',exact=True)).to_be_focused();page.get_by_role('button',name='Saved 1',exact=False).click();expect(page.locator('#all-projects .project-card')).to_have_count(1);page.reload();expect(page.locator('#saved-count')).to_have_text('1');check('bookmarks persist without losing keyboard focus')
   page.get_by_role('button',name='List view').click();expect(page.locator('#all-projects')).to_have_class('projects-grid list-layout');page.reload();expect(page.locator('#all-projects')).to_have_class('projects-grid list-layout');page.get_by_role('button',name='Grid view').click();check('project layout preference persists')
   for title in ['AI Himanshu','UXLens','Order-fallout anomaly detection']:page.get_by_role('button',name='Compare '+title,exact=True).click()
-  page.get_by_role('button',name='Compare Pricing monitor & alert pipeline',exact=True).click();expect(page.locator('#compare-count')).to_have_text('3 of 3 selected');expect(page.locator('#toast')).to_contain_text('up to three');page.locator('#open-compare').click();expect(page.locator('#comparison th[scope=col]')).to_have_count(4);expect(page.locator('#comparison')).to_contain_text('80%');page.screenshot(path='docs/images/ui-v2/comparison-desktop.png');page.get_by_role('button',name='Close comparison').click();page.locator('#clear-compare').click();check('comparison cap and evidence-based side-by-side view work')
-  page.get_by_role('button',name='Explore UXLens',exact=True).click();expect(page.locator('#detail-title')).to_have_text('UXLens');expect(page.locator('#detail-result')).to_contain_text('80%');expect(page.locator('#detail-repo')).to_have_attribute('href','https://github.com/Himalytics/UXLens');page.screenshot(path='docs/images/ui-v2/project-detail-desktop.png');page.get_by_role('button',name='Ask AI about this project').click()
+  page.get_by_role('button',name='Compare Pricing monitor & alert pipeline',exact=True).click();expect(page.locator('#compare-count')).to_have_text('3 of 3 selected');expect(page.locator('#toast')).to_contain_text('up to three');page.locator('#open-compare').click();expect(page.locator('#comparison th[scope=col]')).to_have_count(4);expect(page.locator('#comparison')).to_contain_text('80%');page.screenshot(path='docs/images/ui-v3/comparison-desktop.png');page.get_by_role('button',name='Close comparison').click();page.locator('#clear-compare').click();check('comparison cap and evidence-based side-by-side view work')
+  page.get_by_role('button',name='Explore UXLens',exact=True).click();expect(page.locator('#detail-title')).to_have_text('UXLens');expect(page.locator('#detail-result')).to_contain_text('80%');expect(page.locator('#detail-repo')).to_have_attribute('href','https://github.com/Himalytics/UXLens');page.screenshot(path='docs/images/ui-v3/project-detail-desktop.png');page.get_by_role('button',name='Ask AI about this project').click()
   expect(page.locator('#question')).to_have_value(__import__('re').compile('.*UXLens.*'));check('project detail exposes scope and starts a contextual question')
   page.goto(base+'/#resume');expect(page.locator('#experience .experience')).to_have_count(5);expect(page.locator('#experience li')).to_have_count(14);page.locator('#resume-detail').click();expect(page.locator('#experience details[open]')).to_have_count(0);page.locator('#resume-detail').click();expect(page.locator('#experience details[open]')).to_have_count(5);page.get_by_role('button',name='Python',exact=True).click();expect(page.locator('#project-search')).to_have_value('Python');expect(page.locator('#all-projects .project-card').first).to_be_visible();check('resume details and skill-to-project navigation work')
   page.keyboard.press('Control+k');expect(page.locator('#command-dialog')).to_be_visible();page.locator('#command-search').fill('UXLens');page.locator('#command-search').press('ArrowDown');page.locator('#command-search').press('Enter');expect(page.locator('#project-dialog')).to_be_visible();page.keyboard.press('Escape');page.locator('#project-search').blur();page.keyboard.press('/');expect(page.locator('#project-search')).to_be_focused();check('command palette and search shortcuts support keyboard operation')
@@ -66,15 +72,15 @@ with tempfile.TemporaryDirectory() as tmp:
   pending.pop(0).fulfill(status=503,json={'detail':'Fixture service unavailable.'});expect(page.locator('#question')).to_have_value('Restore this on error');check('failed request restores an otherwise empty composer')
   page.locator('#new-chat').click();expect(page.locator('#messages .message')).to_have_count(0);expect(page.locator('#export-chat')).to_be_disabled();check('new conversation clears in-memory history and export state')
   # Screenshot chat welcome with the default theme.
-  page.locator('#question').fill('');page.screenshot(path='docs/images/ui-v2/chat-desktop.png',full_page=True)
-  page.goto(base+'/#about');page.screenshot(path='docs/images/ui-v2/overview-desktop.png',full_page=True)
-  page.locator('#open-display').click();page.screenshot(path='docs/images/ui-v2/display-desktop.png');page.get_by_role('button',name='Daylight').click();page.keyboard.press('Escape');page.screenshot(path='docs/images/ui-v2/overview-light.png',full_page=True)
+  page.locator('#question').fill('');page.screenshot(path='docs/images/ui-v3/chat-desktop.png',full_page=True)
+  page.goto(base+'/#about');page.screenshot(path='docs/images/ui-v3/overview-desktop.png',full_page=True)
+  page.locator('#open-display').click();page.screenshot(path='docs/images/ui-v3/display-desktop.png');page.get_by_role('button',name='Daylight').click();page.keyboard.press('Escape');page.screenshot(path='docs/images/ui-v3/overview-light.png',full_page=True)
   page.locator('#open-display').click();page.get_by_role('button',name='Midnight').click();page.keyboard.press('Escape')
   for width in [360,390,768,1440]:
    page.set_viewport_size({'width':width,'height':844 if width<1000 else 1000})
    for route in ['about','projects','resume','ask']:
     page.goto(base+'/#'+route);page.locator('#'+route).wait_for();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,route)
-    if width==390:page.screenshot(path=f'docs/images/ui-v2/{route}-mobile.png',full_page=True)
+    if width==390:page.screenshot(path=f'docs/images/ui-v3/{route}-mobile.png',full_page=True)
    if width<570:
     page.locator('#mobile-menu').click();expect(page.locator('#main-nav')).to_have_class('open');page.get_by_role('link',name='Projects',exact=True).click();expect(page.locator('#mobile-menu')).to_have_attribute('aria-expanded','false')
    page.locator('#open-display').click();assert page.evaluate('document.documentElement.scrollWidth<=innerWidth');page.keyboard.press('Escape')
@@ -82,8 +88,24 @@ with tempfile.TemporaryDirectory() as tmp:
   # Preferences must degrade gracefully if storage is disabled.
   blocked=browser.new_context();blocked.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Blocked','SecurityError')}})")
   bp=blocked.new_page();bp.goto(base);expect(bp.locator('#featured-projects .project-card')).to_have_count(4);bp.locator('#open-display').click();bp.get_by_role('button',name='Daylight').click();expect(bp.locator('html')).to_have_attribute('data-theme','light');check('display controls still work when browser storage is blocked')
+  axe_path=os.getenv('AXE_CORE_PATH')
+  if axe_path:
+   scans=[]
+   for width in [390,1440]:
+    page.set_viewport_size({'width':width,'height':1000})
+    for theme in ['dark','light']:
+     page.evaluate("v=>{document.documentElement.dataset.theme=v}",theme)
+     for route in ['about','projects','resume','ask','projects/uxlens']:
+      page.goto(base+'/#'+route);page.add_script_tag(path=axe_path)
+      result=page.evaluate("async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})")
+      violations=[{'id':v['id'],'impact':v['impact'],'nodes':[n['target'] for n in v['nodes']]} for v in result['violations']]
+      scans.append({'width':width,'theme':theme,'route':route,'violations':violations})
+      assert not violations,(width,theme,route,violations)
+      if page.locator('#project-dialog').is_visible():page.keyboard.press('Escape')
+   Path('docs/images/ui-v3/accessibility-checks.json').write_text(json.dumps(scans,indent=2)+'\n')
+   check('automated accessibility scans across both themes, responsive pages and the case-study dialog')
   assert not errors,errors;check('no uncaught browser JavaScript errors')
-  Path('docs/images/ui-v2/browser-checks.json').write_text(json.dumps({'checks':checks,'passed':len(checks),'widths':[360,390,768,1440],'chat':'intercepted fixture responses; no live inference'},indent=2)+'\n')
+  Path('docs/images/ui-v3/browser-checks.json').write_text(json.dumps({'checks':checks,'passed':len(checks),'widths':[360,390,768,1440],'chat':'intercepted fixture responses; no live inference'},indent=2)+'\n')
   try:browser.close()
   except Exception:pass
  server.should_exit=True;thread.join(3)

@@ -7,6 +7,9 @@ import {
   filterProjects,
   toggleSelection,
   validSaved,
+  parseRoute,
+  featuredForFocus,
+  adjacentProject,
 } from "/static/ui-state.js";
 
 const $ = (id) => document.getElementById(id);
@@ -218,29 +221,53 @@ $("mobile-menu").onclick = () => {
 document.addEventListener("click", (e) => {
   if (!e.target.closest(".site-header")) closeMenu();
 });
+let projectReturnHash = "#projects",
+  projectTrigger = null,
+  ignoreProjectClose = false;
 function route() {
-  const page = ["about", "projects", "resume", "ask"].includes(
-    location.hash.slice(1),
-  )
-    ? location.hash.slice(1)
-    : "about";
+  const { page, project } = parseRoute(
+    location.hash,
+    portfolio?.projects || [],
+  );
   document.querySelectorAll(".page").forEach((n) => (n.hidden = n.id !== page));
   document.querySelectorAll("[data-nav]").forEach((n) => {
     n.classList.toggle("active", n.dataset.nav === page);
     if (n.dataset.nav === page) n.setAttribute("aria-current", "page");
     else n.removeAttribute("aria-current");
   });
-  document.title = {
-    about: "Himanshu Jadaun — Data, systems & applied AI",
-    projects: "Projects — Himanshu Jadaun",
-    resume: "Résumé — Himanshu Jadaun",
-    ask: "Ask AI Himanshu — A conversation with context",
-  }[page];
+  document.title = project
+    ? `${project.title} — Himanshu Jadaun`
+    : {
+        about: "Himanshu Jadaun — Data, systems & applied AI",
+        projects: "Projects — Himanshu Jadaun",
+        resume: "Résumé — Himanshu Jadaun",
+        ask: "Ask AI Himanshu — A conversation with context",
+      }[page];
   closeMenu();
+  if (project) renderProjectDetail(project);
+  else if ($("project-dialog").open) {
+    ignoreProjectClose = true;
+    $("project-dialog").close();
+  }
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 window.addEventListener("hashchange", route);
-route();
+window.addEventListener("popstate", route);
+$("project-dialog").addEventListener("close", () => {
+  if (ignoreProjectClose) {
+    ignoreProjectClose = false;
+    return;
+  }
+  if (parseRoute(location.hash, portfolio?.projects || []).project) {
+    historyRouteReplace(projectReturnHash);
+    route();
+    if (projectTrigger?.isConnected && projectTrigger.getClientRects().length)
+      projectTrigger.focus({ preventScroll: true });
+  }
+});
+function historyRouteReplace(hash) {
+  window.history.replaceState(null, "", hash);
+}
 
 const paths = {
   public: [
@@ -380,7 +407,15 @@ function projectCard(p) {
   compare.setAttribute("aria-pressed", String(compared.includes(p.id)));
   compare.onclick = () => toggleCompared(p.id);
   controls.append(bookmark, compare);
-  top.append(glyph, controls);
+  top.append(
+    glyph,
+    node(
+      "span",
+      String(portfolio.projects.indexOf(p) + 1).padStart(2, "0"),
+      "card-number",
+    ),
+    controls,
+  );
   const h = node("h3", undefined, "project-title"),
     title = node("button", p.title);
   title.type = "button";
@@ -436,9 +471,7 @@ function renderAllProjects() {
         }
       : null;
   renderProjects();
-  $("featured-projects").replaceChildren(
-    ...portfolio.projects.filter((p) => p.featured).map(projectCard),
-  );
+  renderFocusedProjects();
   if (focus) {
     const replacement = $(focus.container).querySelector(
       `[data-project="${CSS.escape(focus.id)}"] [data-action="${focus.action}"]`,
@@ -489,6 +522,15 @@ function setProjectLink(id, url) {
   else link.removeAttribute("href");
 }
 function openProject(p) {
+  if (!parseRoute(location.hash, portfolio.projects).project) {
+    projectReturnHash = location.hash || "#about";
+    projectTrigger = document.activeElement;
+    window.history.pushState(null, "", `#projects/${encodeURIComponent(p.id)}`);
+  } else historyRouteReplace(`#projects/${encodeURIComponent(p.id)}`);
+  route();
+}
+function renderProjectDetail(p) {
+  const changed = selectedProject?.id !== p.id;
   selectedProject = p;
   $("detail-title").textContent = p.title;
   $("detail-kind").textContent =
@@ -503,6 +545,9 @@ function openProject(p) {
     (p.kind === "Professional"
       ? "Employer work is described at a public portfolio level. Private code and internal assets are excluded."
       : "Scope and limitations reflect the reviewed project history.");
+  $("detail-position").textContent =
+    `${portfolio.projects.indexOf(p) + 1} / ${portfolio.projects.length}`;
+  if (changed) selectDetail("result");
   showDialog("project-dialog");
 }
 $("ask-project").onclick = () => {
@@ -1073,6 +1118,197 @@ async function connect() {
     $("connection-status").textContent = "Chat connection unavailable";
   }
 }
+
+$("start-exploring").addEventListener("click", (e) => {
+  e.preventDefault();
+  const reduced =
+    display.motion === "reduced" ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("selected-work").scrollIntoView({
+    behavior: reduced ? "instant" : "smooth",
+    block: "start",
+  });
+  $("focus-controls").querySelector("button").focus({ preventScroll: true });
+});
+// A small number of purpose-driven interactions, with no new stored visitor data.
+let workFocus = "All",
+  spotlightIndex = 0,
+  spotlightField = "summary";
+const spotlightIds = ["ai-himanshu", "uxlens", "pricing-monitor"];
+function tabsKeyboard(container, select) {
+  const buttons = [...container.querySelectorAll('[role="tab"]')];
+  container.addEventListener("keydown", (e) => {
+    const i = buttons.indexOf(document.activeElement);
+    if (i < 0) return;
+    let next;
+    if (e.key === "ArrowRight") next = (i + 1) % buttons.length;
+    if (e.key === "ArrowLeft") next = (i - 1 + buttons.length) % buttons.length;
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = buttons.length - 1;
+    if (next === undefined) return;
+    e.preventDefault();
+    buttons[next].focus();
+    select(buttons[next]);
+  });
+}
+function selectDetail(field) {
+  document.querySelectorAll("[data-detail]").forEach((b) => {
+    const selected = b.dataset.detail === field;
+    b.setAttribute("aria-selected", String(selected));
+    b.tabIndex = selected ? 0 : -1;
+    $("detail-panel-" + b.dataset.detail).hidden = !selected;
+  });
+}
+document
+  .querySelectorAll("[data-detail]")
+  .forEach((b) => (b.onclick = () => selectDetail(b.dataset.detail)));
+tabsKeyboard($("detail-tabs"), (b) => selectDetail(b.dataset.detail));
+function renderSpotlight(announce = false) {
+  if (!portfolio) return;
+  const p = portfolio.projects.find(
+    (p) => p.id === spotlightIds[spotlightIndex],
+  );
+  $("spotlight-title").textContent = p.title;
+  $("spotlight-count").textContent =
+    `${String(spotlightIndex + 1).padStart(2, "0")} / 03`;
+  $("spotlight-kind").textContent = p.kind;
+  $("spotlight-status").textContent = p.status;
+  $("spotlight-stage-label").textContent = p.area.toUpperCase();
+  $("spotlight-symbol").replaceChildren(icon(projectIcon(p)));
+  document.querySelector(".work-spotlight").dataset.discipline =
+    projectClass(p);
+  document.querySelector(".stage-caption").textContent = [
+    "QUESTION → EVIDENCE → CLARITY",
+    "INTERFACE PROBLEM → HCI GUIDANCE → REVIEW",
+    "EXTERNAL PRICES → REFERENCE MATCH → DELIVERY",
+  ][spotlightIndex];
+  $("spotlight-copy").textContent = p[spotlightField];
+  $("spotlight-panel").setAttribute(
+    "aria-labelledby",
+    "spotlight-tab-" + spotlightField,
+  );
+  document.querySelectorAll("[data-story]").forEach((b) => {
+    const selected = b.dataset.story === spotlightField;
+    b.setAttribute("aria-selected", String(selected));
+    b.tabIndex = selected ? 0 : -1;
+  });
+  if (announce)
+    $("spotlight-announcement").textContent =
+      `Featured project ${spotlightIndex + 1} of 3: ${p.title}. ${p.status}.`;
+}
+document.querySelectorAll("[data-story]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      spotlightField = b.dataset.story;
+      renderSpotlight();
+    }),
+);
+tabsKeyboard($("spotlight-tabs"), (b) => {
+  spotlightField = b.dataset.story;
+  renderSpotlight();
+});
+for (const [id, step] of [
+  ["spotlight-prev", -1],
+  ["spotlight-next", 1],
+])
+  $(id).onclick = () => {
+    spotlightIndex =
+      (spotlightIndex + step + spotlightIds.length) % spotlightIds.length;
+    spotlightField = "summary";
+    renderSpotlight(true);
+  };
+$("spotlight-open").onclick = () => {
+  if (portfolio)
+    openProject(
+      portfolio.projects.find((p) => p.id === spotlightIds[spotlightIndex]),
+    );
+};
+function renderFocusedProjects() {
+  if (!portfolio) return;
+  const projects = featuredForFocus(portfolio.projects, workFocus);
+  $("featured-projects").replaceChildren(...projects.map(projectCard));
+  $("focus-description").textContent =
+    workFocus === "All"
+      ? "Four starting points across the work. Every case study includes its current scope."
+      : `${projects.length} starting points in ${workFocus.toLowerCase()}. Explore a case study for the approach, results and limitations.`;
+  $("focus-explore").firstChild.textContent =
+    workFocus === "All"
+      ? "Explore all projects "
+      : `All ${workFocus.toLowerCase()} projects `;
+}
+document.querySelectorAll("[data-focus]").forEach(
+  (b) =>
+    (b.onclick = () => {
+      workFocus = b.dataset.focus;
+      document
+        .querySelectorAll("[data-focus]")
+        .forEach((n) => n.setAttribute("aria-pressed", String(n === b)));
+      renderFocusedProjects();
+    }),
+);
+$("focus-explore").addEventListener("click", () => {
+  resetFilters();
+  area = workFocus;
+  document
+    .querySelectorAll("[data-filter]")
+    .forEach((b) =>
+      b.setAttribute("aria-pressed", String(b.dataset.filter === area)),
+    );
+  renderProjects();
+});
+for (const [id, direction] of [
+  ["previous-project", -1],
+  ["next-project", 1],
+])
+  $(id).onclick = () => {
+    const p = adjacentProject(
+      portfolio.projects,
+      selectedProject.id,
+      direction,
+    );
+    if (p) {
+      openProject(p);
+      $("project-dialog").scrollTop = 0;
+      $("detail-title").focus({ preventScroll: true });
+    }
+  };
+$("share-project").onclick = async () => {
+  if (!selectedProject) return;
+  const url = new URL(location.href);
+  url.hash = `projects/${encodeURIComponent(selectedProject.id)}`;
+  try {
+    await navigator.clipboard.writeText(url.href);
+    toast("Project link copied. It opens this case study directly.");
+  } catch {
+    toast(
+      "Clipboard unavailable. You can copy this project’s URL from your address bar.",
+    );
+  }
+};
+let scrollFrame = false;
+window.addEventListener(
+  "scroll",
+  () => {
+    if (scrollFrame) return;
+    scrollFrame = true;
+    requestAnimationFrame(() => {
+      $("back-top").hidden = window.scrollY < 700;
+      scrollFrame = false;
+    });
+  },
+  { passive: true },
+);
+$("back-top").onclick = () => {
+  const reduced =
+    display.motion === "reduced" ||
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduced ? "instant" : "smooth" });
+  document
+    .querySelector(".page:not([hidden]) h1")
+    ?.focus({ preventScroll: true });
+};
+document.querySelectorAll(".page h1").forEach((h) => (h.tabIndex = -1));
+route();
 api("/static/portfolio.json")
   .then((p) => {
     portfolio = p;
@@ -1085,6 +1321,8 @@ api("/static/portfolio.json")
     $("project-provenance").textContent = p.provenance;
     renderAllProjects();
     renderResume();
+    renderSpotlight();
+    route();
   })
   .catch((e) => notice("Portfolio content could not load. " + e.message));
 connect();

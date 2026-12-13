@@ -91,15 +91,20 @@ with tempfile.TemporaryDirectory() as tmp:
   axe_path=os.getenv('AXE_CORE_PATH')
   if axe_path:
    scans=[]
+   # Serve the audit library through a test-only intercepted same-origin request.
+   # Keep the application's CSP intact; no unsafe-inline or bypass is needed.
+   page.route('**/__ui-audit/axe.js',lambda r:r.fulfill(path=axe_path,content_type='application/javascript'))
    for width in [390,1440]:
     page.set_viewport_size({'width':width,'height':1000})
     for theme in ['dark','light']:
      page.evaluate("v=>{document.documentElement.dataset.theme=v}",theme)
      for route in ['about','projects','resume','ask','projects/uxlens']:
-      page.goto(base+'/#'+route);page.add_script_tag(path=axe_path)
+      page.goto(base+'/#'+route)
+      if not page.evaluate("typeof window.axe !== 'undefined'"):page.add_script_tag(url=base+'/__ui-audit/axe.js')
       result=page.evaluate("async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})")
       violations=[{'id':v['id'],'impact':v['impact'],'nodes':[n['target'] for n in v['nodes']]} for v in result['violations']]
       scans.append({'width':width,'theme':theme,'route':route,'violations':violations})
+      Path('docs/images/ui-v3/accessibility-checks.json').write_text(json.dumps(scans,indent=2)+'\n')
       assert not violations,(width,theme,route,violations)
       if page.locator('#project-dialog').is_visible():page.keyboard.press('Escape')
    Path('docs/images/ui-v3/accessibility-checks.json').write_text(json.dumps(scans,indent=2)+'\n')

@@ -4695,3 +4695,11 @@ dialog[open] {
     padding: 10px 0 20px;
   }
 }
+
+@media screen {
+  /* Navigation should reveal content immediately; motion stays on small affordances. */
+  .page,
+  dialog[open] {
+    animation: none;
+  }
+}

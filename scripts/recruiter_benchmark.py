@@ -243,6 +243,7 @@ def capture(dataset, dataset_bytes, args, client=request_json, pause=time.sleep)
                 'source_snapshot': dataset['source_snapshot'], 'target': origin,
                 'provider': config.get('provider'), 'model': config.get('model', 'unknown'),
                 'request_user_agent': USER_AGENT,
+                'answer_policy_version': config.get('answer_policy_version', 'unknown'),
                 'reported_application_revision': args.app_revision or 'unknown',
                 'reported_deployment_id': args.deployment_id or 'unknown',
                 'selected_case_ids': [c['id'] for c in cases], 'dataset_cases': 30,

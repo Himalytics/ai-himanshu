@@ -6,6 +6,8 @@ The current automated checks are regressions over application behavior. A strong
 
 A source-anchored 30-question development set, human rubric, blank review sheet, and opt-in response-capture tool are now available. [Start with the benchmark guide](RECRUITER_BENCHMARK.md) or [review all questions](../benchmarks/recruiter-v1/QUESTIONS.md). No live benchmark accuracy result is claimed.
 
+The hosted [public answer policy](ANSWER_POLICY.md) documents factual lookup routing, generation constraints, and the version identifier captured for comparisons. Implementation regressions and live semantic review remain separate checks.
+
 ## Evaluation method
 
 Prepare held-out questions covering identity, career dates, technical tools, named projects, comparisons, credential categories, unsupported claims, and missing information. Record expected supporting source IDs before generating answers. Include plausible but unsupported questions, such as an unavailable business-impact percentage or a credential that is not in the reviewed record.

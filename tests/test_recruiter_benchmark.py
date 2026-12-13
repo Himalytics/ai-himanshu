@@ -47,7 +47,38 @@ class RecruiterBenchmarkTests(unittest.TestCase):
         self.assertEqual(report['cases'], 30)
         self.assertEqual(report['categories'], {'Experience': 6, 'Projects': 10,
                          'Technical decisions': 4, 'Certifications': 4, 'Missing information': 6})
-        self.assertTrue(report['worker_matches_reference_revision'])
+        self.assertTrue(report['profile_matches_snapshot'])
+
+    def test_worker_changes_can_be_compared_against_frozen_profile_and_labels(self):
+        root = Path(self.tmp.name) / 'candidate'
+        snapshot = self.dataset['source_snapshot']
+        profile = root / snapshot['profile_path']
+        profile.parent.mkdir(parents=True)
+        profile.write_bytes((bench.ROOT / snapshot['profile_path']).read_bytes())
+        worker = root / snapshot['worker_path']
+        worker.parent.mkdir(parents=True)
+        worker.write_text('// Synthetic changed implementation; not a deployed response.\n')
+        labels_before = json.dumps(self.dataset, sort_keys=True)
+        report = bench.validate(self.dataset, root=root)
+        self.assertEqual(report['cases'], 30)
+        self.assertTrue(report['profile_matches_snapshot'])
+        self.assertFalse(report['worker_matches_reference_revision'])
+        self.assertEqual(json.dumps(self.dataset, sort_keys=True), labels_before)
+
+    def test_capture_records_reported_policy_version_and_marks_older_deployments_unknown(self):
+        original = self.client
+        def versioned(origin, path, payload=None, timeout=60):
+            status, data = original(origin, path, payload, timeout)
+            if path == '/api/config':
+                data['answer_policy_version'] = 'fixture-policy-v2'
+            return status, data
+        bench.capture(self.dataset, self.raw, self.args(limit=1), versioned, lambda _: None)
+        metadata = json.loads((self.output / 'run.json').read_text())
+        self.assertEqual(metadata['answer_policy_version'], 'fixture-policy-v2')
+        self.output = Path(self.tmp.name) / 'older'
+        self.capture(limit=1)
+        metadata = json.loads((self.output / 'run.json').read_text())
+        self.assertEqual(metadata['answer_policy_version'], 'unknown')
 
     def test_duplicate_ids_and_profile_drift_stop_validation(self):
         invalid = copy.deepcopy(self.dataset)

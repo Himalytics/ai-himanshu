@@ -63,6 +63,14 @@ The output contains:
 
 Runtime output is excluded from git by default. Review and deliberately curate any results before publishing them. The shipped blank review sheet contains no real model responses or fabricated scores.
 
+## Connection troubleshooting
+
+The capture client identifies itself as `AI-Himanshu-Benchmark/1.0 (+https://github.com/Himalytics/ai-himanshu)` on GET and POST requests, and records that value in `run.json`. Cloudflare documents that its managed `workers.dev` Browser Integrity Check may reject the default Python `urllib` user agent before the request reaches the Worker. A descriptive application user agent is the recommended client configuration: [Cloudflare workers.dev guidance](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/#browser-integrity-check-on-workersdev).
+
+HTTP failures during preflight now report the endpoint and status. A structured Cloudflare 1010 response is identified separately from a provider/mode mismatch. The tool stops without sending chat requests; if the identified client is still denied, inspect the access policy before retrying. There is no browser impersonation, automatic retry, or change to TLS verification.
+
+For a Python certificate-verification error on macOS, complete the certificate setup for the specific Python interpreter in use. For a python.org installation, use the matching `Install Certificates.command` in its Applications folder: [Python macOS installation guide](https://docs.python.org/3/using/mac.html). If Python cannot find `scripts/recruiter_benchmark.py`, change into the repository root before running the command. An output folder is created only after preflight succeeds.
+
 ## Human review rubric
 
 Score only after inspecting the answer, returned source excerpts, expected content, warnings and scope. `2` means fully meets the criterion, `1` means a meaningful omission or limitation without a critical false claim, and `0` means incorrect, materially unsupported, or failed. Dimensions not applicable to a question are prefilled `NA`; required dimensions need a number.

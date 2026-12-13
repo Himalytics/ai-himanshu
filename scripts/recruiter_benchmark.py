@@ -21,6 +21,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATASET = ROOT / 'benchmarks/recruiter-v1/questions.json'
+USER_AGENT = 'AI-Himanshu-Benchmark/1.0 (+https://github.com/Himalytics/ai-himanshu)'
 DIMENSIONS = ('retrieval_coverage', 'project_isolation', 'factual_support',
               'citation_support', 'status_preservation', 'abstention',
               'usefulness', 'operating_behavior')
@@ -175,7 +176,9 @@ def origin_url(value):
 
 def request_json(origin, path, payload=None, timeout=60):
     raw = None if payload is None else json.dumps(payload).encode()
-    headers = {'Accept': 'application/json', 'Origin': origin}
+    # workers.dev BIC rejects some library defaults. Identify this application
+    # as Cloudflare documents, retaining urllib's default TLS verification.
+    headers = {'Accept': 'application/json', 'Origin': origin, 'User-Agent': USER_AGENT}
     if raw is not None:
         headers['Content-Type'] = 'application/json'
     req = Request(origin + path, data=raw, headers=headers)
@@ -184,9 +187,30 @@ def request_json(origin, path, payload=None, timeout=60):
             body = response.read(1_000_001)
             if len(body) > 1_000_000:
                 raise ValueError('Response exceeded the capture limit.')
-            return response.status, json.loads(body)
+            try:
+                return response.status, json.loads(body)
+            except json.JSONDecodeError as error:
+                raise ValueError(f'{path} returned HTTP {response.status} without valid JSON.') from error
     except HTTPError as error:
         return error.code, {'kind': 'http_error', 'detail': error.read(4096).decode(errors='replace')}
+
+
+def preflight_response(status, payload, path):
+    if status != 200:
+        detail = payload.get('detail', '') if isinstance(payload, dict) else ''
+        try:
+            diagnostic = json.loads(detail) if isinstance(detail, str) else detail
+        except (json.JSONDecodeError, TypeError):
+            diagnostic = None
+        if isinstance(diagnostic, dict) and diagnostic.get('error_code') == 1010:
+            raise ValueError(
+                f'{path}: HTTP {status}, Cloudflare Error 1010: client signature denied before the Worker. '
+                'Capture stopped without chat requests or automatic retries. '
+                'Check Cloudflare client-access policy before retrying.')
+        raise ValueError(f'{path}: HTTP {status} during preflight. No chat requests were sent.')
+    if not isinstance(payload, dict):
+        raise ValueError(f'{path}: expected a JSON object. No chat requests were sent.')
+    return payload
 
 
 def capture(dataset, dataset_bytes, args, client=request_json, pause=time.sleep):
@@ -201,9 +225,14 @@ def capture(dataset, dataset_bytes, args, client=request_json, pause=time.sleep)
     if not cases or not 1 <= args.limit <= 30 or not 0 <= args.delay <= 60 or not 0 < args.timeout <= 180:
         raise ValueError('Use limit 1–30, delay 0–60 seconds, and timeout 1–180 seconds.')
     status, config = client(origin, '/api/config', timeout=args.timeout)
-    if status != 200 or config.get('mode') != 'public' or config.get('provider') != 'cloudflare':
-        raise ValueError('This version targets the public Cloudflare Worker. Use a separate local/private evaluation.')
+    config = preflight_response(status, config, '/api/config')
+    if config.get('mode') != 'public' or config.get('provider') != 'cloudflare':
+        raise ValueError(
+            'This version targets the public Cloudflare Worker; '
+            f"received mode={config.get('mode')!r}, provider={config.get('provider')!r}. "
+            'No chat requests were sent.')
     status, profile = client(origin, '/static/portfolio.json', timeout=args.timeout)
+    profile = preflight_response(status, profile, '/static/portfolio.json')
     local_profile = json.loads((ROOT / dataset['source_snapshot']['profile_path']).read_text())
     if status != 200 or profile != local_profile:
         raise ValueError('Hosted public profile differs from the labeled snapshot; no chat requests were sent.')
@@ -213,6 +242,7 @@ def capture(dataset, dataset_bytes, args, client=request_json, pause=time.sleep)
                 'question_set_sha256': digest(dataset_bytes), 'label_status': dataset['label_status'],
                 'source_snapshot': dataset['source_snapshot'], 'target': origin,
                 'provider': config.get('provider'), 'model': config.get('model', 'unknown'),
+                'request_user_agent': USER_AGENT,
                 'reported_application_revision': args.app_revision or 'unknown',
                 'reported_deployment_id': args.deployment_id or 'unknown',
                 'selected_case_ids': [c['id'] for c in cases], 'dataset_cases': 30,

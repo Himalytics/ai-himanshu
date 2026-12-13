@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 from scripts import recruiter_benchmark as bench
 
 
@@ -64,6 +64,63 @@ class RecruiterBenchmarkTests(unittest.TestCase):
             self.capture(live=False)
         self.assertEqual(self.calls, [])
         self.assertFalse(self.output.exists())
+
+    def test_http_transport_identifies_get_and_post_requests_with_default_tls(self):
+        for payload in (None, {'question': 'Fixture question'}):
+            with self.subTest(payload=payload):
+                response = MagicMock()
+                response.status = 200
+                response.read.return_value = b'{"mode":"public"}'
+                with patch.object(bench, 'urlopen') as transport:
+                    transport.return_value.__enter__.return_value = response
+                    status, result = bench.request_json('https://portfolio.example', '/api/config', payload)
+                request = transport.call_args.args[0]
+                headers = {k.lower(): v for k, v in request.header_items()}
+                self.assertEqual(headers['user-agent'], bench.USER_AGENT)
+                self.assertEqual(headers['origin'], 'https://portfolio.example')
+                self.assertEqual(request.get_method(), 'GET' if payload is None else 'POST')
+                self.assertEqual(transport.call_args.kwargs, {'timeout': 60})
+                self.assertEqual(transport.call_count, 1)
+                self.assertEqual((status, result), (200, {'mode': 'public'}))
+
+    def test_cloudflare_1010_preflight_reports_block_without_model_call_or_output(self):
+        def denied(origin, path, payload=None, timeout=60):
+            self.calls.append((path, payload))
+            return 403, {'kind': 'http_error', 'detail': json.dumps({
+                'error_code': 1010, 'title': 'Error 1010: Access denied',
+                'error_name': 'browser_signature_banned'})}
+        with self.assertRaisesRegex(ValueError, r'/api/config: HTTP 403, Cloudflare Error 1010'):
+            bench.capture(self.dataset, self.raw, self.args(), denied)
+        self.assertEqual(self.calls, [('/api/config', None)])
+        self.assertFalse(self.output.exists())
+
+    def test_profile_http_denial_is_not_reported_as_source_drift(self):
+        original = self.client
+        def denied(origin, path, payload=None, timeout=60):
+            if path == '/static/portfolio.json':
+                return 403, {'kind': 'http_error', 'detail': 'Access denied'}
+            return original(origin, path, payload, timeout)
+        with self.assertRaisesRegex(ValueError, r'/static/portfolio.json: HTTP 403'):
+            bench.capture(self.dataset, self.raw, self.args(), denied)
+        self.assertFalse(any(path == '/api/chat' for path, _ in self.calls))
+        self.assertFalse(self.output.exists())
+
+    def test_wrong_provider_reports_observed_configuration(self):
+        def local(origin, path, payload=None, timeout=60):
+            return 200, {'mode': 'public', 'provider': 'ollama'}
+        with self.assertRaisesRegex(ValueError, "mode='public', provider='ollama'"):
+            bench.capture(self.dataset, self.raw, self.args(), local)
+        self.assertFalse(self.output.exists())
+
+    def test_non_json_preflight_response_names_the_endpoint(self):
+        response = MagicMock()
+        response.status = 200
+        response.read.return_value = b'<html>Unexpected response</html>'
+        with patch.object(bench, 'urlopen') as transport:
+            transport.return_value.__enter__.return_value = response
+            with self.assertRaisesRegex(ValueError, r'/api/config returned HTTP 200 without valid JSON'):
+                bench.request_json('https://portfolio.example', '/api/config')
+        self.assertEqual(transport.call_count, 1)
 
     def test_hosted_profile_drift_stops_before_model_calls(self):
         original = self.client

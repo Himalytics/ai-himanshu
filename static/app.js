@@ -225,6 +225,8 @@ let projectReturnHash = "#projects",
   projectTrigger = null,
   ignoreProjectClose = false;
 function route() {
+  $("toast").hidden = true;
+  clearTimeout(toastTimer);
   const { page, project } = parseRoute(
     location.hash,
     portfolio?.projects || [],

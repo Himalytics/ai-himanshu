@@ -91,24 +91,26 @@ with tempfile.TemporaryDirectory() as tmp:
   axe_path=os.getenv('AXE_CORE_PATH')
   if axe_path:
    scans=[]
-   # Serve the audit library through a test-only intercepted same-origin request.
-   # Keep the application's CSP intact; no unsafe-inline or bypass is needed.
+   # Load the audit library through a test-only intercepted same-origin request.
+   # The application's CSP remains intact, including its ban on inline scripts.
    page.route('**/__ui-audit/axe.js',lambda r:r.fulfill(path=axe_path,content_type='application/javascript'))
+   def audit(width,theme,palette,route):
+    if not page.evaluate("typeof window.axe !== 'undefined'"):page.add_script_tag(url=base+'/__ui-audit/axe.js')
+    result=page.evaluate("async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})")
+    violations=[{'id':v['id'],'impact':v['impact'],'nodes':[{'target':n['target'],'summary':n.get('failureSummary')} for n in v['nodes']]} for v in result['violations']]
+    scans.append({'width':width,'theme':theme,'palette':palette,'route':route,'violations':violations})
+    Path('docs/images/ui-v3/accessibility-checks.json').write_text(json.dumps(scans,indent=2)+'\n')
+    assert not violations,(width,theme,palette,route,violations)
    for width in [390,1440]:
     page.set_viewport_size({'width':width,'height':1000})
     for theme in ['dark','light']:
-     page.evaluate("v=>{document.documentElement.dataset.theme=v}",theme)
-     for route in ['about','projects','resume','ask','projects/uxlens']:
-      page.goto(base+'/#'+route)
-      if not page.evaluate("typeof window.axe !== 'undefined'"):page.add_script_tag(url=base+'/__ui-audit/axe.js')
-      result=page.evaluate("async()=>await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})")
-      violations=[{'id':v['id'],'impact':v['impact'],'nodes':[n['target'] for n in v['nodes']]} for v in result['violations']]
-      scans.append({'width':width,'theme':theme,'route':route,'violations':violations})
-      Path('docs/images/ui-v3/accessibility-checks.json').write_text(json.dumps(scans,indent=2)+'\n')
-      assert not violations,(width,theme,route,violations)
-      if page.locator('#project-dialog').is_visible():page.keyboard.press('Escape')
-   Path('docs/images/ui-v3/accessibility-checks.json').write_text(json.dumps(scans,indent=2)+'\n')
-   check('automated accessibility scans across both themes, responsive pages and the case-study dialog')
+     for palette in ['cyan','violet']:
+      page.evaluate("v=>{document.documentElement.dataset.theme=v.theme;document.documentElement.dataset.palette=v.palette}",{'theme':theme,'palette':palette})
+      for route in ['about','projects','resume','ask','projects/uxlens']:
+       page.goto(base+'/#'+route);audit(width,theme,palette,route)
+       if page.locator('#project-dialog').is_visible():page.keyboard.press('Escape')
+      page.locator('#open-display').click();audit(width,theme,palette,'display-dialog');page.keyboard.press('Escape')
+   check('48 automated accessibility scans cover both themes/palettes, responsive pages and dialogs')
   assert not errors,errors;check('no uncaught browser JavaScript errors')
   Path('docs/images/ui-v3/browser-checks.json').write_text(json.dumps({'checks':checks,'passed':len(checks),'widths':[360,390,768,1440],'chat':'intercepted fixture responses; no live inference'},indent=2)+'\n')
   try:browser.close()

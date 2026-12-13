@@ -4718,3 +4718,15 @@ dialog[open] {
     min-width: 0;
   }
 }
+
+@media screen {
+  .category-filters button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+  }
+  #all-count {
+    font-size: 12px;
+    color: inherit;
+  }
+}

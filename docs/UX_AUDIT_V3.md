@@ -39,7 +39,7 @@ These are heuristic observations. They do not establish how often visitors exper
 
 ## Validation
 
-The browser regression script now covers the new focus, route, sharing, keyboard and disclosure behavior as well as the existing interaction groups. CI runs Chromium against a temporary local public application with intercepted chat fixtures and checks 360/390/768/1440 px layouts. Optional axe-core checks cover the main pages and project dialog at mobile/desktop widths in both themes. Screenshots and reports are uploaded as the `ui-v3-browser-review` Actions artifact, even when a later assertion fails.
+The browser regression script now covers the new focus, route, sharing, keyboard and disclosure behavior as well as the existing interaction groups. CI runs Chromium against a temporary local public application with intercepted chat fixtures and checks 360/390/768/1440 px layouts. Optional axe-core checks cover the main pages, project dialog and display dialog at mobile/desktop widths in both themes and both accent palettes. Screenshots and reports are uploaded as the `ui-v3-browser-review` Actions artifact, even when a later assertion fails.
 
 Local state/asset/Markdown checks and the Wrangler dry run should be reviewed alongside the actual CI outcome; their success does not establish user satisfaction or answer accuracy. The cloud-browser desktop review verified story switching, section switching, URL updates, adjacent-project navigation and browser Back without horizontal overflow. The local Chromium launcher was unavailable in this workspace, so automated responsive checks are performed in CI rather than reported as local passes.
 
